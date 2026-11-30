@@ -151,7 +151,8 @@ def wound_turban(center=(0, 0.008, 0.07), dome=(0.104, 0.116, 0.082), bands=9, s
     rnd = random.Random(seed)
     rx, ry, rz = dome
     objs = []
-    mat = M.fabric("MuslinV2", color=(0.84, 0.8, 0.72), sheen=0.55, roughness=0.82, weave=1400)
+    mat = M.fabric("MuslinV2", color=(0.8, 0.76, 0.68), sheen=0.55, roughness=0.85, weave=1400)
+    _wrinkle_bump(mat)
     b = mat.node_tree.nodes["Principled BSDF"]
     b.inputs["Subsurface Weight"].default_value = 0.2
     b.inputs["Subsurface Scale"].default_value = 0.008
@@ -210,7 +211,12 @@ def wound_turban(center=(0, 0.008, 0.07), dome=(0.104, 0.116, 0.082), bands=9, s
     return objs
 
 
-def neck_v2(skin_mat, top=-0.02, bottom=-0.26, tilt_deg=12):
+def sstep_local(e0, e1, x):
+    t = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
+    return t * t * (3 - 2 * t)
+
+
+def neck_v2(skin_mat, top=0.012, bottom=-0.26, tilt_deg=12):
     """Elips kesitli, öne eğik boyun: çene altından kafatası tabanına bağlanır."""
     from .human import ensure_tint
 
@@ -220,8 +226,9 @@ def neck_v2(skin_mat, top=-0.02, bottom=-0.26, tilt_deg=12):
     for i in range(rings + 1):
         t = i / rings
         z = top + (bottom - top) * t
-        rx = 0.054 + 0.012 * t ** 2
-        ry = 0.058 + 0.006 * t
+        top_taper = sstep_local(0.0, 0.18, t)
+        rx = (0.03 + 0.024 * top_taper) + 0.012 * t ** 2
+        ry = (0.034 + 0.024 * top_taper) + 0.006 * t
         cy = 0.018 - math.tan(math.radians(tilt_deg)) * (z - top) * -1 * 0.0 + 0.012 * (1 - t)
         row = []
         for j in range(segs):
@@ -238,3 +245,24 @@ def neck_v2(skin_mat, top=-0.02, bottom=-0.26, tilt_deg=12):
     sub = n.modifiers.new("Subsurf", "SUBSURF")
     sub.levels = sub.render_levels = 1
     return n
+
+
+def _wrinkle_bump(mat, scale=38.0, strength=0.35):
+    """Kumaşa ince, yönlü kırışıklar: dalga + gürültü kabartısını mevcut dokuma kabartısıyla zincirler."""
+    nt = mat.node_tree
+    b = nt.nodes["Principled BSDF"]
+    old = b.inputs["Normal"].links[0].from_node if b.inputs["Normal"].links else None
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = "BANDS"
+    wv.inputs["Scale"].default_value = scale
+    wv.inputs["Distortion"].default_value = 6.0
+    wv.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = strength
+    bp.inputs["Distance"].default_value = 0.002
+    nt.links.new(wv.outputs["Fac"], bp.inputs["Height"])
+    if old is not None:
+        nt.links.new(old.outputs["Normal"], bp.inputs["Normal"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])

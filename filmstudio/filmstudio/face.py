@@ -67,8 +67,8 @@ class HeadParams:
     eye_x: float = 0.0315
     eye_r: float = 0.0122
     fissure_w: float = 0.0156  # badem yarığın yarı genişliği
-    fissure_up: float = 0.0072
-    fissure_dn: float = 0.0047
+    fissure_up: float = 0.0054
+    fissure_dn: float = 0.0048
     canthal_tilt: float = 0.0012  # dış köşe yukarı
     mouth_z: float = -0.058
     mouth_w: float = 0.0245
@@ -99,7 +99,7 @@ P_T = [(0.1, 0.075), (0.07, 0.088), (0.045, 0.096), (0.035, 0.0985), (0.024, 0.0
 # burun çıkıntısı (P_T üzerine) ve yarı genişliği
 N_T = [(0.026, 0.0), (0.016, 0.004), (0.004, 0.009), (-0.008, 0.016), (-0.018, 0.024), (-0.025, 0.029),
        (-0.029, 0.026), (-0.033, 0.013), (-0.036, 0.003), (-0.038, 0.0)]
-NW_T = [(0.026, 0.0065), (0.01, 0.0075), (-0.01, 0.0095), (-0.022, 0.0115), (-0.03, 0.0135), (-0.038, 0.012)]
+NW_T = [(0.026, 0.0085), (0.01, 0.0092), (-0.01, 0.0105), (-0.022, 0.0115), (-0.03, 0.0135), (-0.038, 0.012)]
 
 
 class Head:
@@ -427,7 +427,7 @@ def _skin_tint(ob, H: Head):
         # dudak (vermilion)
         if ax < p.mouth_w * 1.05 and H.lower_vermilion(x) - 0.0008 < z < H.upper_vermilion(x) + 0.0006 and y < -0.07:
             k = max(0.0, 1 - (ax / (p.mouth_w * 1.05)) ** 6)
-            r, g, b = r - 0.12 * k, g - 0.27 * k, b - 0.22 * k
+            r, g, b = r - 0.16 * k, g - 0.36 * k, b - 0.3 * k
         # göz altı mor-kahve geçiş, kapaklarda hafif pembelik
         under = g2(ax, z, p.eye_x - 0.003, p.eye_z - 0.011, 0.012, 0.005)
         r, g, b = r - 0.1 * under, g - 0.14 * under, b - 0.06 * under
@@ -501,8 +501,13 @@ def _rig_keys(ob, H: Head, eyes, lid_rings, mouth_ring):
 
     def jaw(co):
         mz = H.mouth_line(co.x)
-        w = sstep(mz + 0.0012, mz - 0.006, co.z) * sstep(0.08, 0.05, abs(co.x)) * (1 if co.y < 0.03 else 0.0)
+        below = sstep(mz + 0.0003, mz - 0.0003, co.z)
+        lat = max(sstep(p.mouth_w * 1.3, p.mouth_w * 0.55, abs(co.x)), sstep(mz - 0.004, mz - 0.022, co.z))
+        w = below * lat * sstep(0.085, 0.055, abs(co.x)) * (1 if co.y < 0.03 else 0.0)
         w = max(w, sstep(-0.09, -0.11, co.z) * (1 if co.y < 0.05 else 0))
+        if co.z > mz and abs(co.x) < p.mouth_w and co.y < -0.07:  # üst dudak hafifçe kalkar
+            co = co.copy()
+            co.z += 0.0009 * sstep(p.mouth_w, 0.3 * p.mouth_w, abs(co.x)) * sstep(mz + 0.009, mz, co.z)
         R = Matrix.Rotation(math.radians(15) * w, 3, "X")
         out = JAW_PIVOT + R @ (co - JAW_PIVOT)
         # yanak gerilmesi
@@ -563,7 +568,7 @@ def _rig_keys(ob, H: Head, eyes, lid_rings, mouth_ring):
             # üst kapak: göz küresi merkezi etrafında aşağı döner; alt kapak hafif yukarı
             span_up = max(0.0, 1 - max(0.0, co.z - up) / 0.009)
             if co.z >= ec.z + p.canthal_tilt * u - 0.0005:
-                ang = math.radians(38) * span_up * max(0.0, 1 - u * u) ** 0.4
+                ang = math.radians(52) * span_up * max(0.0, 1 - u * u) ** 0.4
                 R = Matrix.Rotation(ang, 3, "X")
             else:
                 span_dn = max(0.0, 1 - max(0.0, dn - co.z) / 0.006)

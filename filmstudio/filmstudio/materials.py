@@ -58,7 +58,7 @@ class NB:
 def skin(name="Skin", tone=(0.52, 0.33, 0.24), sss=0.28):
     """Gerçekçi cilt: alt yüzey saçılımı, kılcal damar kızarıklığı (köşe rengi), gözenek kabartısı."""
     m = NB(name)
-    b = m.bsdf(**{"Subsurface Weight": sss, "Subsurface Scale": 0.006, "Roughness": 0.42, "Specular IOR Level": 0.45, "Coat Weight": 0.04, "Coat Roughness": 0.3})
+    b = m.bsdf(**{"Subsurface Weight": sss, "Subsurface Scale": 0.007, "Roughness": 0.5, "Specular IOR Level": 0.32})
     b.inputs["Subsurface Radius"].default_value = (1.0, 0.38, 0.22)
     attr = m.n("ShaderNodeAttribute", (-700, 250), attribute_name="skin_tint")
     base = m.n("ShaderNodeRGB", (-700, 450))
@@ -90,7 +90,7 @@ def skin(name="Skin", tone=(0.52, 0.33, 0.24), sss=0.28):
     m.link(add, "Value", add2, 2)
     bump = m.bump(add2, "Value", strength=0.3, distance=0.0005)
     m.link(bump, "Normal", b, "Normal")
-    rr = m.ramp(fine, "Fac", [(0.3, (0.36, 0.36, 0.36)), (0.7, (0.52, 0.52, 0.52))], loc=(-250, -150))
+    rr = m.ramp(fine, "Fac", [(0.3, (0.44, 0.44, 0.44)), (0.7, (0.62, 0.62, 0.62))], loc=(-250, -150))
     m.link(rr, "Color", b, "Roughness")
     return m.mat
 
@@ -111,10 +111,10 @@ def eye(name="Eye", iris=(0.09, 0.045, 0.02)):
     front = m.n("ShaderNodeMath", (-320, -200), operation="LESS_THAN")
     front.inputs[1].default_value = 0.0
     m.link(sep, "Y", front, 0)
-    r = m.ramp(ln, "Value", [(0.0, (0.0, 0.0, 0.0)), (0.17, (0.0, 0.0, 0.0)), (0.2, iris), (0.38, tuple(c * 0.6 for c in iris)), (0.42, (0.03, 0.02, 0.015)), (0.47, (0.78, 0.74, 0.7)), (1.0, (0.85, 0.8, 0.76))], loc=(-120, 0))
+    r = m.ramp(ln, "Value", [(0.0, (0.0, 0.0, 0.0)), (0.15, (0.0, 0.0, 0.0)), (0.18, tuple(c * 1.6 for c in iris)), (0.32, iris), (0.44, tuple(c * 0.55 for c in iris)), (0.48, (0.025, 0.018, 0.012)), (0.53, (0.66, 0.6, 0.55)), (1.0, (0.72, 0.64, 0.6))], loc=(-120, 0))
     mix = m.n("ShaderNodeMix", (200, 100), data_type="RGBA")
     m.link(front, "Value", mix, "Factor")
-    mix.inputs["A"].default_value = (0.8, 0.75, 0.72, 1)
+    mix.inputs["A"].default_value = (0.7, 0.62, 0.58, 1)
     m.link(r, "Color", mix, "B")
     m.link(mix, "Result", b, "Base Color")
     return m.mat
