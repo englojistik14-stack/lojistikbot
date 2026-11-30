@@ -1,0 +1,6 @@
+.venv/
+out/
+__pycache__/
+*.pyc
+test_frame.py
+portrait_test.py
