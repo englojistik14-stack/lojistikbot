@@ -1,0 +1,271 @@
+{
+  "title": "TUNA’NIN GÖLGESİ",
+  "year_setting": 1462,
+  "generated_on": "2026-11-30",
+  "target_spec": {
+    "duration_sec": 30,
+    "scenes": 6,
+    "scene_duration_sec": 5,
+    "resolution": "3840x2160",
+    "aspect": "16:9",
+    "fps": 24,
+    "style": "Photorealistic cinematic 3D (UE5 quality)",
+    "container": "MP4 H.264 + AAC"
+  },
+  "environment_capabilities": {
+    "gpu": false,
+    "image_generation_api": "YOK — Runway, fal.ai, Replicate, OpenAI erişimi ağ politikası tarafından engelli (HTTP 403); API anahtarı tanımlı değil",
+    "video_generation_api": "YOK — aynı nedenle (Runway / Kling / Veo / Luma erişilemedi)",
+    "google_vertex_ai": "Erişilemedi — geçerli proje/kimlik bilgisi yok",
+    "tts": "Sadece yerel espeak-ng (robotik; yalnızca zamanlama kılavuzu). ElevenLabs engelli.",
+    "lip_sync": "YOK — dudak senkronizasyon modeli/servisi yok",
+    "available": [
+      "ffmpeg",
+      "Remotion 4 (React/SVG render)",
+      "Node.js ses sentezi",
+      "espeak-ng"
+    ]
+  },
+  "deliverables": {
+    "characters/": {
+      "status": "KISMEN",
+      "produced": [
+        "characters/FATIH_01/README.md",
+        "characters/VLAD_01/README.md",
+        "characters/YUSUF_01/README.md"
+      ],
+      "not_produced": "Fotogerçekçi ön/yan/arka/üç çeyrek referans görselleri (görsel üretim modeli yok). Promptlar: prompts/characters.json"
+    },
+    "storyboard/": {
+      "status": "ÜRETİLDİ (animatik çizim)",
+      "produced": [
+        "storyboard/S01_end.png",
+        "storyboard/S01_start.png",
+        "storyboard/S02_end.png",
+        "storyboard/S02_start.png",
+        "storyboard/S03_end.png",
+        "storyboard/S03_start.png",
+        "storyboard/S04_end.png",
+        "storyboard/S04_start.png",
+        "storyboard/S05_end.png",
+        "storyboard/S05_start.png",
+        "storyboard/S06_end.png",
+        "storyboard/S06_start.png",
+        "storyboard/storyboard.md"
+      ],
+      "note": "Vektör/silüet storyboard kareleri; fotogerçekçi başlangıç/bitiş kareleri DEĞİL"
+    },
+    "prompts/": {
+      "status": "ÜRETİLDİ",
+      "produced": [
+        "prompts/S01.json",
+        "prompts/S02.json",
+        "prompts/S03.json",
+        "prompts/S04.json",
+        "prompts/S05.json",
+        "prompts/S06.json",
+        "prompts/all_prompts.json",
+        "prompts/characters.json"
+      ]
+    },
+    "scenes/": {
+      "status": "KISMEN",
+      "produced": [
+        "scenes/S01_animatik.mp4",
+        "scenes/S02_animatik.mp4",
+        "scenes/S03_animatik.mp4",
+        "scenes/S04_animatik.mp4",
+        "scenes/S05_animatik.mp4",
+        "scenes/S06_animatik.mp4"
+      ],
+      "not_produced": "Fotogerçekçi image-to-video sahne klipleri (S0x_final.mp4)"
+    },
+    "audio/": {
+      "status": "KISMEN",
+      "produced": [
+        "audio/mix.wav",
+        "audio/music.wav",
+        "audio/sfx.wav",
+        "audio/vo_guide/01_anlatici.wav",
+        "audio/vo_guide/02_fatih.wav",
+        "audio/vo_guide/03_vlad.wav",
+        "audio/vo_guide/04_yusuf.wav",
+        "audio/vo_guide/05_anlatici.wav"
+      ],
+      "note": "music.wav ve sfx.wav orijinal prosedürel sentezdir (telifsiz). vo_guide/*.wav espeak-ng ile geçici kılavuz seslendirmedir; profesyonel Türkçe seslendirme ÜRETİLMEDİ"
+    },
+    "subtitles.srt": {
+      "status": "ÜRETİLDİ"
+    },
+    "production_manifest.json": {
+      "status": "ÜRETİLDİ"
+    },
+    "tuna_golgesi_1462.mp4": {
+      "status": "ÜRETİLMEDİ",
+      "reason": "Fotogerçekçi video, profesyonel seslendirme ve dudak senkronu için gerekli araçlar bu ortamda yok"
+    },
+    "tuna_golgesi_1462_animatik.mp4": {
+      "status": "ÜRETİLDİ",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 3840,
+            "height": 2160,
+            "r_frame_rate": "24/1",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "30.000000"
+        }
+      },
+      "verified_duration_sec": 30.0,
+      "verified_frames": 720,
+      "note": "Zamanlama, kamera hareketi, ses ve altyazı ön izlemesi; fotogerçekçi değildir"
+    }
+  },
+  "workflow": [
+    {
+      "step": 1,
+      "task": "Araç / API tespiti",
+      "status": "TAMAMLANDI"
+    },
+    {
+      "step": 2,
+      "task": "Karakter referans görselleri",
+      "status": "BEKLİYOR (yalnızca promptlar hazır)"
+    },
+    {
+      "step": 3,
+      "task": "6 sahnelik storyboard",
+      "status": "TAMAMLANDI (animatik çizim)"
+    },
+    {
+      "step": 4,
+      "task": "Başlangıç/bitiş kareleri (fotogerçekçi)",
+      "status": "BEKLİYOR (promptlar hazır)"
+    },
+    {
+      "step": 5,
+      "task": "6 × 5 sn image-to-video",
+      "status": "BEKLİYOR (promptlar hazır)"
+    },
+    {
+      "step": 6,
+      "task": "Karakter/çevre tutarlılık kontrolü",
+      "status": "BEKLİYOR"
+    },
+    {
+      "step": 7,
+      "task": "Türkçe seslendirme",
+      "status": "KISMEN (espeak-ng kılavuz)"
+    },
+    {
+      "step": 8,
+      "task": "Orijinal müzik + efektler",
+      "status": "TAMAMLANDI (prosedürel sentez)"
+    },
+    {
+      "step": 9,
+      "task": "Dudak senkronizasyonu",
+      "status": "BEKLİYOR (araç yok)"
+    },
+    {
+      "step": 10,
+      "task": "FFmpeg ile birleştirme",
+      "status": "TAMAMLANDI (animatik); final için scripts/assemble.sh FINAL=1"
+    },
+    {
+      "step": 11,
+      "task": "30 sn doğrulama",
+      "status": "TAMAMLANDI: 30.000 sn, 720 kare"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "S01",
+      "title": "Tuna Nehri",
+      "start": 0.0,
+      "end": 5.0,
+      "dialogue": [
+        {
+          "speaker": "Anlatıcı",
+          "text": "Yıl 1462. Tuna’nın ötesinde savaşın gölgesi büyüyordu.",
+          "start": 0.4,
+          "end": 4.6
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Fatih’in otağı",
+      "start": 5.0,
+      "end": 10.0,
+      "dialogue": [
+        {
+          "speaker": "Fatih",
+          "text": "Korku, bir hükümdarın en büyük düşmanıdır.",
+          "start": 5.8,
+          "end": 9.4
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Vlad’ın kalesi",
+      "start": 10.0,
+      "end": 15.0,
+      "dialogue": [
+        {
+          "speaker": "Vlad",
+          "text": "Bu topraklarda korkunun bir adı var.",
+          "start": 10.8,
+          "end": 14.2
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Sisli orman",
+      "start": 15.0,
+      "end": 20.0,
+      "dialogue": [
+        {
+          "speaker": "Yusuf",
+          "text": "Sultanım, düşman yakında.",
+          "start": 16.8,
+          "end": 19.2
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Karşılaşma",
+      "start": 20.0,
+      "end": 25.0,
+      "dialogue": []
+    },
+    {
+      "id": "S06",
+      "title": "Final",
+      "start": 25.0,
+      "end": 30.0,
+      "dialogue": [
+        {
+          "speaker": "Anlatıcı",
+          "text": "İki hükümdar. Tek kader. Tarih onları unutmayacaktı.",
+          "start": 25.2,
+          "end": 28.6
+        }
+      ]
+    }
+  ]
+}

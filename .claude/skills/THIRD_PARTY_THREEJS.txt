@@ -1,0 +1,2 @@
+Kaynak: https://github.com/cloudai-x/threejs-skills @ 0e18186 (MIT)
+Güvenlik denetimi: 2026-11-30 — yalnızca Markdown, betik/dış çağrı yok.
