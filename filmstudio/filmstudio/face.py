@@ -67,7 +67,7 @@ class HeadParams:
     eye_x: float = 0.0315
     eye_r: float = 0.0122
     fissure_w: float = 0.0156  # badem yarığın yarı genişliği
-    fissure_up: float = 0.0054
+    fissure_up: float = 0.0049
     fissure_dn: float = 0.0048
     canthal_tilt: float = 0.0012  # dış köşe yukarı
     mouth_z: float = -0.058
@@ -272,7 +272,7 @@ def build_head(name: str, p: HeadParams, segments=(384, 192)):
             ok, up, dn, u = H.fissure(v.co.x, v.co.z, s)
             if abs(u) < 1.05 and v.co.y < 0:
                 crease = up + 0.0045 * max(0.0, 1 - u * u) ** 0.5
-                v.co.y += 0.0011 * math.exp(-(((v.co.z - crease) / 0.0011) ** 2)) * max(0, 1 - u * u)
+                v.co.y += 0.0019 * math.exp(-(((v.co.z - crease) / 0.0012) ** 2)) * max(0, 1 - u * u)
 
     bm.faces.ensure_lookup_table()
     # --- göz yarıkları
@@ -433,7 +433,7 @@ def _skin_tint(ob, H: Head):
         # dudak (vermilion)
         if ax < p.mouth_w * 1.05 and H.lower_vermilion(x) - 0.0008 < z < H.upper_vermilion(x) + 0.0006 and y < -0.07:
             k = max(0.0, 1 - (ax / (p.mouth_w * 1.05)) ** 6)
-            r, g, b = r - 0.16 * k, g - 0.36 * k, b - 0.3 * k
+            r, g, b = r - 0.2 * k, g - 0.46 * k, b - 0.38 * k
         # göz altı mor-kahve geçiş, kapaklarda hafif pembelik
         under = g2(ax, z, p.eye_x - 0.003, p.eye_z - 0.011, 0.012, 0.005)
         r, g, b = r - 0.1 * under, g - 0.14 * under, b - 0.06 * under

@@ -58,7 +58,7 @@ class NB:
 def skin(name="Skin", tone=(0.52, 0.33, 0.24), sss=0.28):
     """Gerçekçi cilt: alt yüzey saçılımı, kılcal damar kızarıklığı (köşe rengi), gözenek kabartısı."""
     m = NB(name)
-    b = m.bsdf(**{"Subsurface Weight": sss, "Subsurface Scale": 0.007, "Roughness": 0.5, "Specular IOR Level": 0.32})
+    b = m.bsdf(**{"Subsurface Weight": sss, "Subsurface Scale": 0.007, "Roughness": 0.55, "Specular IOR Level": 0.28})
     b.inputs["Subsurface Radius"].default_value = (1.0, 0.38, 0.22)
     attr = m.n("ShaderNodeAttribute", (-700, 250), attribute_name="skin_tint")
     base = m.n("ShaderNodeRGB", (-700, 450))
@@ -68,9 +68,9 @@ def skin(name="Skin", tone=(0.52, 0.33, 0.24), sss=0.28):
     m.link(base, 0, mix, "A")
     m.link(attr, "Color", mix, "B")
     # ince renk dalgalanması
-    nz = m.noise(scale=180, detail=4, loc=(-700, -50))
+    nz = m.noise(scale=28, detail=6, rough=0.6, loc=(-700, -50))  # orta ölçekli lekelenme
     mix2 = m.n("ShaderNodeMix", (0, 300), data_type="RGBA", blend_type="OVERLAY")
-    mix2.inputs["Factor"].default_value = 0.12
+    mix2.inputs["Factor"].default_value = 0.2
     m.link(mix, "Result", mix2, "A")
     m.link(nz, "Color", mix2, "B")
     m.link(mix2, "Result", b, "Base Color")
