@@ -240,11 +240,15 @@ class Head:
 
 
 # ------------------------------------------------------------------ inşa
-def build_head(name: str, p: HeadParams, segments=(288, 216)):
+def build_head(name: str, p: HeadParams, segments=(384, 192)):
     H = Head(p)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=segments[0], v_segments=segments[1], radius=1.0)
     eyes = {s: H.eye_center(s) for s in (1, -1)}
+    # kutupları yüzden uzaklaştır: küre eksenini Z'den X'e çevir (kutuplar kulak altında kalır)
+    for v in bm.verts:
+        x, y, z = v.co
+        v.co = Vector((z, y, -x))
     for v in bm.verts:
         v.co = H.point(v.co.normalized())
     # göz çevresi dokusunu göz küresine sar (kapak yumruları göz küresini izler)
@@ -279,8 +283,10 @@ def build_head(name: str, p: HeadParams, segments=(288, 216)):
     mfaces = []
     for f in bm.faces:
         c = f.calc_center_median()
-        if c.y < -0.05 and abs(c.x) < p.mouth_w * 0.985 and abs(c.z - H.mouth_line(c.x)) < 0.00095 * max(0.25, 1 - (abs(c.x) / p.mouth_w) ** 4):
-            mfaces.append(f)
+        if c.y < -0.05 and abs(c.x) < p.mouth_w * 0.97:
+            above = [v.co.z > H.mouth_line(v.co.x) for v in f.verts]
+            if any(above) and not all(above):  # ağız çizgisini kesen tek yüz sırası (ızgaradan bağımsız)
+                mfaces.append(f)
     mouth_ring = _cut_and_extrude_mouth(bm, mfaces, p)
 
     me = bpy.data.meshes.new(name)
@@ -592,6 +598,9 @@ def _rig_keys(ob, H: Head, eyes, lid_rings, mouth_ring):
         return co
 
     key("brow_frown", frown)
+    # Blender 5: yeni shape key'ler 1.0 ile doğar — nötr poz için hepsini sıfırla
+    for kb in ob.data.shape_keys.key_blocks[1:]:
+        kb.value = 0.0
 
 
 # ------------------------------------------------------------------ gözler, ağız içi, kulaklar

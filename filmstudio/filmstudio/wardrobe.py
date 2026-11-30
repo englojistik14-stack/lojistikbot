@@ -247,7 +247,7 @@ def neck_v2(skin_mat, top=0.012, bottom=-0.26, tilt_deg=12):
     return n
 
 
-def _wrinkle_bump(mat, scale=38.0, strength=0.35):
+def _wrinkle_bump(mat, scale=24.0, strength=0.1):
     """Kumaşa ince, yönlü kırışıklar: dalga + gürültü kabartısını mevcut dokuma kabartısıyla zincirler."""
     nt = mat.node_tree
     b = nt.nodes["Principled BSDF"]
@@ -256,7 +256,8 @@ def _wrinkle_bump(mat, scale=38.0, strength=0.35):
     wv = nt.nodes.new("ShaderNodeTexWave")
     wv.wave_type = "BANDS"
     wv.inputs["Scale"].default_value = scale
-    wv.inputs["Distortion"].default_value = 6.0
+    wv.inputs["Distortion"].default_value = 14.0
+    wv.bands_direction = "DIAGONAL"
     wv.inputs["Detail"].default_value = 3.0
     nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump")
