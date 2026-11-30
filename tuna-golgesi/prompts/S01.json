@@ -1,0 +1,13 @@
+{
+  "scene": "S01",
+  "duration_sec": 5,
+  "fps": 24,
+  "resolution": "3840x2160",
+  "image_generation": {
+    "start_frame": "Misty dawn over the wide Danube river, calm grey-blue water, thick volumetric fog, distant riverbank barely visible, cold blue hour light. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look.",
+    "end_frame": "Closer to the far riverbank: rows of Ottoman army tents with red and white banners, small groups of horsemen silhouetted in fog, first warm sunlight touching tent tops. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look."
+  },
+  "image_to_video": "Camera glides steadily forward over the water, fog drifts slowly, banners flutter gently, horsemen ride along the bank. Camera: Low aerial dolly forward over the river, 1 m above water, slow push-in, 24 mm lens. Duration 5 seconds, 24 fps. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look.",
+  "negative_prompt": "plastic skin, cartoonish proportions, anime, modern clothing, modern weapons, deformed hands, extra fingers, distorted faces, inconsistent characters, floating objects, excessive saturation, flickering, unnatural motion, watermarks, graphic gore, blood, text artifacts, logos",
+  "lip_sync": []
+}

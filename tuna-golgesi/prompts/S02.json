@@ -1,0 +1,20 @@
+{
+  "scene": "S02",
+  "duration_sec": 5,
+  "fps": 24,
+  "resolution": "3840x2160",
+  "image_generation": {
+    "start_frame": "Interior of an Ottoman imperial campaign tent at night, rich burgundy and gold textiles, many candles, FATIH_01 standing over a wooden table studying an old parchment map of the Danube. Characters: FATIH_01: 30-year-old Ottoman sultan, olive skin, dark brown eyes, prominent aquiline nose, short neatly trimmed dark beard and moustache, calm authoritative gaze, large white Ottoman turban (kavuk) wrapped with fine muslin, deep burgundy silk kaftan with subtle gold brocade, mail-and-plate Ottoman armor (krug) underneath with brass rivets, leather belt with dagger, 15th century. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look.",
+    "end_frame": "Close-up of FATIH_01's face lit by warm candlelight, eyes lifting from the map, calm and resolute expression. Characters: FATIH_01: 30-year-old Ottoman sultan, olive skin, dark brown eyes, prominent aquiline nose, short neatly trimmed dark beard and moustache, calm authoritative gaze, large white Ottoman turban (kavuk) wrapped with fine muslin, deep burgundy silk kaftan with subtle gold brocade, mail-and-plate Ottoman armor (krug) underneath with brass rivets, leather belt with dagger, 15th century. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look."
+  },
+  "image_to_video": "Candle flames flicker, FATIH_01 slowly lifts his gaze and speaks calmly, camera pushes in. Camera: Slow push-in from medium shot to close-up, 50 mm to 85 mm, shallow depth of field. Duration 5 seconds, 24 fps. Characters: FATIH_01: 30-year-old Ottoman sultan, olive skin, dark brown eyes, prominent aquiline nose, short neatly trimmed dark beard and moustache, calm authoritative gaze, large white Ottoman turban (kavuk) wrapped with fine muslin, deep burgundy silk kaftan with subtle gold brocade, mail-and-plate Ottoman armor (krug) underneath with brass rivets, leather belt with dagger, 15th century. Use character reference images: characters/FATIH_01/. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look.",
+  "negative_prompt": "plastic skin, cartoonish proportions, anime, modern clothing, modern weapons, deformed hands, extra fingers, distorted faces, inconsistent characters, floating objects, excessive saturation, flickering, unnatural motion, watermarks, graphic gore, blood, text artifacts, logos",
+  "lip_sync": [
+    {
+      "speaker": "Fatih",
+      "text": "Korku, bir hükümdarın en büyük düşmanıdır.",
+      "start": 5.8,
+      "end": 9.4
+    }
+  ]
+}

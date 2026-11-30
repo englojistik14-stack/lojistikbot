@@ -1,0 +1,20 @@
+{
+  "scene": "S04",
+  "duration_sec": 5,
+  "fps": 24,
+  "resolution": "3840x2160",
+  "image_generation": {
+    "start_frame": "Dense misty beech forest at dawn, shafts of light through fog, YUSUF_01 riding his dark brown horse at a slow walk. Characters: YUSUF_01: 25-year-old Ottoman akinji light cavalryman, tanned skin, brown eyes, short dark beard, alert brave expression, conical steel helmet with mail aventail, layered leather lamellar and small steel plates, dark green wool coat, composite bow and quiver, curved sword, riding a dark brown Anatolian horse with simple leather tack. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look.",
+    "end_frame": "YUSUF_01 has stopped, horse snorting, he looks toward vague human silhouettes between distant trees, tense alert expression. Characters: YUSUF_01: 25-year-old Ottoman akinji light cavalryman, tanned skin, brown eyes, short dark beard, alert brave expression, conical steel helmet with mail aventail, layered leather lamellar and small steel plates, dark green wool coat, composite bow and quiver, curved sword, riding a dark brown Anatolian horse with simple leather tack. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look."
+  },
+  "image_to_video": "Horse walks then stops and snorts, breath visible in cold air, YUSUF_01 pulls the reins and whispers. Camera: Tracking shot alongside the rider, then settle to medium close-up as he stops, 40 mm. Duration 5 seconds, 24 fps. Characters: YUSUF_01: 25-year-old Ottoman akinji light cavalryman, tanned skin, brown eyes, short dark beard, alert brave expression, conical steel helmet with mail aventail, layered leather lamellar and small steel plates, dark green wool coat, composite bow and quiver, curved sword, riding a dark brown Anatolian horse with simple leather tack. Use character reference images: characters/YUSUF_01/. Photorealistic medieval historical cinematic animation, realistic human anatomy, authentic 15th-century Ottoman and Wallachian clothing, physically based rendering, realistic skin texture, detailed metal armor, volumetric fog, cinematic lighting, natural facial expressions, realistic cloth physics, film grain, epic atmosphere, consistent character identity, Unreal Engine 5 quality, 4K UHD, 16:9, anamorphic lens look.",
+  "negative_prompt": "plastic skin, cartoonish proportions, anime, modern clothing, modern weapons, deformed hands, extra fingers, distorted faces, inconsistent characters, floating objects, excessive saturation, flickering, unnatural motion, watermarks, graphic gore, blood, text artifacts, logos",
+  "lip_sync": [
+    {
+      "speaker": "Yusuf",
+      "text": "Sultanım, düşman yakında.",
+      "start": 16.8,
+      "end": 19.2
+    }
+  ]
+}
