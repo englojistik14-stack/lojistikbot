@@ -39,8 +39,8 @@ def build_character(origin=Vector((0, 0, 1.62)), params=FATIH_01, hair_quality=1
     human.add_hair(head, "sideburn", "Sideburn", count=int(1200 * hq), length=0.012, children=6, align=(0, 0.3, -1.0), normal=0.4, clump=0.35, radius=0.00007, melanin=params.hair_melanin)
     human.add_hair(head, "brow_L", "BrowL", count=int(700 * hq), length=0.0075, children=5, align=(1.0, 0, 0.35), normal=0.3, clump=0.15, rough=0.0004, radius=0.000055, melanin=params.hair_melanin)
     human.add_hair(head, "brow_R", "BrowR", count=int(700 * hq), length=0.0075, children=5, align=(-1.0, 0, 0.35), normal=0.3, clump=0.15, rough=0.0004, radius=0.000055, melanin=params.hair_melanin)
-    human.add_hair(head, "lash_L", "LashL", count=int(240 * hq), length=0.009, children=2, align=(0.25, -0.9, 0.8), normal=0.5, clump=0.2, rough=0.0002, radius=0.00008, melanin=1.0)
-    human.add_hair(head, "lash_R", "LashR", count=int(240 * hq), length=0.009, children=2, align=(-0.25, -0.9, 0.8), normal=0.5, clump=0.2, rough=0.0002, radius=0.00008, melanin=1.0)
+    human.add_hair(head, "lash_L", "LashL", count=int(320 * hq), length=0.0085, children=2, align=(0.25, -1.0, 0.55), normal=0.3, clump=0.35, rough=0.0003, radius=0.00009, melanin=1.0)
+    human.add_hair(head, "lash_R", "LashR", count=int(320 * hq), length=0.0085, children=2, align=(-0.25, -1.0, 0.55), normal=0.3, clump=0.35, rough=0.0003, radius=0.00009, melanin=1.0)
     nk = wardrobe.neck_v2(skin)
     nk.parent = root
     body = wardrobe.kaftan()

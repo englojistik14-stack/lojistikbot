@@ -482,8 +482,15 @@ def _groups(ob, H: Head, eyes, lid_rings):
     for s, ec in eyes.items():
         for v in me.vertices:
             d = v.co - ec
-            if abs(d.length - (p.eye_r + 0.0011)) < 0.0004 and v.co.z > ec.z + 0.0012 and v.co.y < ec.y:
-                G["lash_L" if s > 0 else "lash_R"].add([v.index], 1.0, "REPLACE")
+            if abs(d.length - (p.eye_r + 0.0011)) > 0.00012 or v.co.y > ec.y:
+                continue
+            u = (s * v.co.x - p.eye_x) / p.fissure_w
+            if abs(u) > 0.92:
+                continue
+            zc = p.eye_z + p.canthal_tilt * u
+            up = zc + p.fissure_up * (1 - u * u) ** 0.75 * (1 - 0.18 * u)
+            if abs(v.co.z - up) < 0.0005:  # yalnızca üst kapak kenarı halkası
+                G["lash_L" if s > 0 else "lash_R"].add([v.index], 0.6 + 0.4 * (1 - abs(u)), "REPLACE")
     return G
 
 
