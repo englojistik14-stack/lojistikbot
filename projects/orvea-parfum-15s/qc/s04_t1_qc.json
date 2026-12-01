@@ -1,0 +1,31 @@
+{
+  "clip": "/home/user/lojistikbot/projects/orvea-parfum-15s/clips/s04_t1.mp4",
+  "metrics": {
+    "frames": 33,
+    "sharpness": 671.65,
+    "flicker": 0.33,
+    "jitter": 0.499,
+    "warp_error": 2.357,
+    "motion": 2.744,
+    "frozen_ratio": 0.0,
+    "clipped_highlights": 0.0,
+    "crushed_shadows": 0.1286,
+    "color_drift": 0.032
+  },
+  "auto_pass": true,
+  "auto_issues": [],
+  "contact_sheet": "/home/user/lojistikbot/projects/orvea-parfum-15s/qc/s04_t1_sheet.jpg",
+  "visual_review": {
+    "scores": {
+      "realism": 7.5,
+      "anatomy": 10,
+      "motion": 6,
+      "product_fidelity": 6,
+      "lighting": 8,
+      "cinematic": 7.5
+    },
+    "overall": 7.5,
+    "notes": "Rich photoreal condensation with refraction and gold through-light. A large drip appears at f6 and dissolves by f12 (mild morphing, visible only on close inspection at 0.68x). The image risks reading as a cold beer glass rather than perfume. The lateral track is minimal."
+  },
+  "final_pass": true
+}
