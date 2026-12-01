@@ -1,0 +1,1 @@
+{"shot": "s01", "file": "/home/user/lojistikbot/projects/orvea-parfum-15s/clips/s01_t1.mp4", "seconds": 3246.4, "width": 832, "height": 480, "frames": 33, "fps": 16, "steps": 25, "guidance": 5.0, "seed": 11, "device": "cpu", "backend": "wan21_t2v_1.3b"}

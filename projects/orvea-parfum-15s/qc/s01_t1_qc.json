@@ -1,0 +1,31 @@
+{
+  "clip": "/home/user/lojistikbot/projects/orvea-parfum-15s/clips/s01_t1.mp4",
+  "metrics": {
+    "frames": 33,
+    "sharpness": 1200.55,
+    "flicker": 0.129,
+    "jitter": 0.159,
+    "warp_error": 1.357,
+    "motion": 1.912,
+    "frozen_ratio": 0.0,
+    "clipped_highlights": 0.0047,
+    "crushed_shadows": 0.3082,
+    "color_drift": 0.027
+  },
+  "auto_pass": true,
+  "auto_issues": [],
+  "contact_sheet": "/home/user/lojistikbot/projects/orvea-parfum-15s/qc/s01_t1_sheet.jpg",
+  "visual_review": {
+    "scores": {
+      "realism": 7.5,
+      "anatomy": 10,
+      "motion": 6,
+      "product_fidelity": 5.5,
+      "lighting": 8.5,
+      "cinematic": 7.5
+    },
+    "overall": 7.5,
+    "notes": "Photographic amber glass, strong rim light and refraction. The drop comes from an inner tube rather than sliding down the outer glass, and between f25 and f32 it partly retracts upward (borderline physics). The flacon reads as abstract glass, not the product sheet's rectangular flacon. Acceptable as an abstract opening detail."
+  },
+  "final_pass": true
+}
