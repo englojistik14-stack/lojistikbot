@@ -153,6 +153,9 @@ def cmd_post(a):
                 post.frames_to_video(post.super_resolve(frames, weights), b["native_fps"], sr_file)
             src, sr_used = sr_file, True
         out = p.edit_dir / f"{s.id}_conform.mp4"
+        if out.exists() and out.stat().st_mtime > src.stat().st_mtime and not a.reconform:
+            conformed.append(out)
+            continue
         post.conform_shot(src, out, native_fps=b["native_fps"], target_fps=fps, speed=s.speed,
                           duration=s.duration_s, width=W, height=H, look=meta["look"]["grade"])
         conformed.append(out)
@@ -250,6 +253,7 @@ def main(argv=None):
     r.add_argument("--notes", default=""); r.add_argument("--new-prompt", default="")
     r.add_argument("--accept", action="store_true"); r.set_defaults(f=cmd_review)
     po = sp.add_parser("post"); po.add_argument("slug"); po.add_argument("--sr", action="store_true")
+    po.add_argument("--reconform", action="store_true", help="redo per-shot conform even if cached")
     po.add_argument("--derive", default="", help="comma list: uhd,h265,vertical,square"); po.set_defaults(f=cmd_post)
     b = sp.add_parser("bench"); b.add_argument("--backend", default="wan21_t2v_1.3b"); b.add_argument("--embed", required=True)
     b.add_argument("--width", type=int, default=832); b.add_argument("--height", type=int, default=480)

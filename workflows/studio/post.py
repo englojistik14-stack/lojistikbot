@@ -125,6 +125,7 @@ def conform_shot(src: Path, out: Path, *, native_fps: int, target_fps: int, spee
     vf = ",".join([
         f"setpts={pts:.4f}*PTS",
         interp_f,
+        "tpad=stop_mode=clone:stop_duration=0.4",   # cover the last source frame's duration
         f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos",
         f"crop={width}:{height}",
         LOOKS.get(look, LOOKS["neutral_premium"]),
@@ -143,25 +144,28 @@ def assemble(clips: list[Path], transitions: list[str], durations: list[float], 
     inputs = []
     for c in clips:
         inputs += ["-i", str(c)]
-    filters, label, t, starts = [], "[0:v]", durations[0], [0.0]
+    # normalise every input to one timebase so concat/xfade can be chained
+    filters = []
+    for i in range(len(clips)):
+        fade = ",fade=t=in:st=0:d=0.8" if i == 0 and transitions[0] == "fade_black" else ""
+        filters.append(f"[{i}:v]settb=AVTB,setpts=PTS-STARTPTS{fade}[n{i}]")
+    label, t, starts = "[n0]", durations[0], [0.0]
     for i in range(1, len(clips)):
         tr = transitions[i]
-        nxt = f"[{i}:v]"
+        nxt = f"[n{i}]"
         o = f"[v{i}]"
         if tr in ("dissolve", "fade_black"):
             kind = "fade" if tr == "dissolve" else "fadeblack"
             off = t - xfade
-            filters.append(f"{label}{nxt}xfade=transition={kind}:duration={xfade}:offset={off:.3f}{o}")
+            filters.append(f"{label}{nxt}xfade=transition={kind}:duration={xfade}:offset={off:.3f},settb=AVTB{o}")
             starts.append(off)
             t = off + durations[i]
         else:
-            filters.append(f"{label}{nxt}concat=n=2:v=1:a=0{o}")
+            filters.append(f"{label}{nxt}concat=n=2:v=1:a=0,settb=AVTB{o}")
             starts.append(t)
             t += durations[i]
         label = o
-    fc = ";".join(filters) if filters else "[0:v]null[v0]"
-    if not filters:
-        label = "[v0]"
+    fc = ";".join(filters)
     run([FFMPEG, "-y", "-loglevel", "error", *inputs, "-filter_complex", fc, "-map", label,
          "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p", str(out)])
     return out, starts
