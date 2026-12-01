@@ -1,0 +1,31 @@
+{
+  "clip": "/home/user/lojistikbot/projects/orvea-parfum-15s/clips/s03_t1.mp4",
+  "metrics": {
+    "frames": 33,
+    "sharpness": 891.23,
+    "flicker": 0.078,
+    "jitter": 0.065,
+    "warp_error": 0.818,
+    "motion": 0.812,
+    "frozen_ratio": 0.0,
+    "clipped_highlights": 0.0052,
+    "crushed_shadows": 0.2906,
+    "color_drift": 0.027
+  },
+  "auto_pass": true,
+  "auto_issues": [],
+  "contact_sheet": "/home/user/lojistikbot/projects/orvea-parfum-15s/qc/s03_t1_sheet.jpg",
+  "visual_review": {
+    "scores": {
+      "realism": 8,
+      "anatomy": 10,
+      "motion": 6,
+      "product_fidelity": 8.5,
+      "lighting": 7.5,
+      "cinematic": 7.5
+    },
+    "overall": 7.92,
+    "notes": "Product matches the sheet: rectangular flacon, thick base, amber liquid, black cap, no text. Shape is stable across all frames. The requested orbit came out as near-static with slight parallax. Wet slate and droplets read as real. The background light falls as an oval beam, which looks slightly artificial. The cap sits close to the top edge."
+  },
+  "final_pass": true
+}
