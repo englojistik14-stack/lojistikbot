@@ -1,0 +1,141 @@
+[
+  {
+    "id": "s01",
+    "duration_s": 3.5,
+    "purpose": "Open on tactility: cold, fresh, precious.",
+    "action": "single water droplet slides slowly down the cold glass surface",
+    "camera": "extreme macro close-up, 100mm macro, f/2.8, very slow push-in",
+    "lighting": "low-key studio lighting with a warm amber-gold rim light from behind and a soft cool key light from the left, black background",
+    "subject_refs": [
+      "orvea-edp"
+    ],
+    "prompt": "Extreme macro close-up of the side of a tall rectangular luxury perfume bottle of thick crystal-clear glass with bevelled edges and a heavy glass base, filled with transparent amber-gold liquid, topped with a glossy polished black cylindrical cap, no text, no label. A single clear water droplet slowly slides down the cold glass surface, leaving a thin wet trail between tiny condensation beads. Warm amber light glows through the glass and liquid. low-key studio lighting with a warm amber-gold rim light from behind and a soft cool key light from the left, black background. The camera very slowly pushes in. Realistic refraction, caustics and surface tension. photorealistic luxury perfume commercial, shot on ARRI Alexa 65 with a macro lens, shallow depth of field, cinematic color grading, deep blacks, high detail, real photography.",
+    "negative": "cartoon, CGI render, 3d render, illustration, painting, anime, plastic look, oversaturated, overexposed, blurry, out of focus, low quality, jpeg artifacts, flicker, jitter, warping, morphing, melting, deformed, distorted bottle, changing shape, extra objects, text, watermark, logo distortion, subtitles, bad anatomy, extra fingers, deformed hands, deformed face, static frame, worst quality, noisy, grainy mess, split screen, collage",
+    "seed": 11,
+    "steps": 25,
+    "guidance": null,
+    "num_frames": 33,
+    "speed": 0.58,
+    "transition_in": "fade_black",
+    "sound_cues": [
+      "pluck@0.3:-4",
+      "drop@1.6:-10"
+    ],
+    "status": "encoded",
+    "attempts": 0,
+    "qc": {},
+    "takes": [],
+    "selected_take": ""
+  },
+  {
+    "id": "s02",
+    "duration_s": 3.5,
+    "purpose": "Freshness and energy: water meets light.",
+    "action": "droplet falls into still dark water, crown splash, golden ripples",
+    "camera": "macro side view at water level, 100mm, f/4, locked-off",
+    "lighting": "strong warm backlight behind the splash, black background",
+    "subject_refs": [],
+    "prompt": "Macro slow-motion shot at water level of a single clear water droplet falling into a perfectly still dark pool of water. On impact it forms a delicate crown splash with a rebounding droplet, then concentric ripples spread outward reflecting warm amber-gold light. Strong warm backlight behind the splash, pure black background, tiny sparkling highlights on the water. Locked-off camera. High-speed camera footage, realistic fluid physics, surface tension. photorealistic luxury perfume commercial, shot on ARRI Alexa 65 with a macro lens, shallow depth of field, cinematic color grading, deep blacks, high detail, real photography.",
+    "negative": "cartoon, CGI render, 3d render, illustration, painting, anime, plastic look, oversaturated, overexposed, blurry, out of focus, low quality, jpeg artifacts, flicker, jitter, warping, morphing, melting, deformed, distorted bottle, changing shape, extra objects, text, watermark, logo distortion, subtitles, bad anatomy, extra fingers, deformed hands, deformed face, static frame, worst quality, noisy, grainy mess, split screen, collage",
+    "seed": 21,
+    "steps": 25,
+    "guidance": null,
+    "num_frames": 29,
+    "speed": 0.5,
+    "transition_in": "dissolve",
+    "sound_cues": [
+      "drop@1.0:-2",
+      "riser@1.6:-12"
+    ],
+    "status": "encoded",
+    "attempts": 0,
+    "qc": {},
+    "takes": [],
+    "selected_take": ""
+  },
+  {
+    "id": "s03",
+    "duration_s": 3.5,
+    "purpose": "First reveal of the object as a monument.",
+    "action": "flacon on wet black stone in mist, camera orbits",
+    "camera": "medium close-up, 50mm, f/2, slow orbit to the right",
+    "lighting": "low-key studio lighting with a warm amber-gold rim light from behind and a soft cool key light from the left, black background, light haze",
+    "subject_refs": [
+      "orvea-edp"
+    ],
+    "prompt": "Medium close-up of a tall rectangular luxury perfume bottle of thick crystal-clear glass with bevelled edges and a heavy glass base, filled with transparent amber-gold liquid, topped with a glossy polished black cylindrical cap, no text, no label, standing on a wet black slate stone covered with water droplets. Thin mist drifts slowly around the base. low-key studio lighting with a warm amber-gold rim light from behind and a soft cool key light from the left, black background, soft volumetric haze catching the rim light. The camera slowly orbits around the bottle to the right, the reflections on the bevelled glass edges glide smoothly. Elegant, calm. photorealistic luxury perfume commercial, shot on ARRI Alexa 65 with a macro lens, shallow depth of field, cinematic color grading, deep blacks, high detail, real photography.",
+    "negative": "cartoon, CGI render, 3d render, illustration, painting, anime, plastic look, oversaturated, overexposed, blurry, out of focus, low quality, jpeg artifacts, flicker, jitter, warping, morphing, melting, deformed, distorted bottle, changing shape, extra objects, text, watermark, logo distortion, subtitles, bad anatomy, extra fingers, deformed hands, deformed face, static frame, worst quality, noisy, grainy mess, split screen, collage",
+    "seed": 31,
+    "steps": 25,
+    "guidance": null,
+    "num_frames": 33,
+    "speed": 0.58,
+    "transition_in": "dissolve",
+    "sound_cues": [
+      "whoosh@0.2:-10",
+      "pluck@1.2:-6"
+    ],
+    "status": "encoded",
+    "attempts": 0,
+    "qc": {},
+    "takes": [],
+    "selected_take": ""
+  },
+  {
+    "id": "s04",
+    "duration_s": 3.0,
+    "purpose": "Sensual detail: condensation and inner glow.",
+    "action": "condensation beads on glass, light glowing through amber liquid",
+    "camera": "extreme macro, 100mm, f/2.8, slow lateral tracking left to right",
+    "lighting": "warm light glowing through amber liquid from behind, black background",
+    "subject_refs": [
+      "orvea-edp"
+    ],
+    "prompt": "Extreme macro shot of countless tiny condensation droplets on the surface of thick clear glass, with transparent amber-gold perfume behind the glass glowing from a warm backlight. Some droplets merge and slowly run down. Out-of-focus golden bokeh, pure black surroundings. The camera slowly tracks sideways from left to right. Realistic refraction in every droplet, caustics, crisp detail. photorealistic luxury perfume commercial, shot on ARRI Alexa 65 with a macro lens, shallow depth of field, cinematic color grading, deep blacks, high detail, real photography.",
+    "negative": "cartoon, CGI render, 3d render, illustration, painting, anime, plastic look, oversaturated, overexposed, blurry, out of focus, low quality, jpeg artifacts, flicker, jitter, warping, morphing, melting, deformed, distorted bottle, changing shape, extra objects, text, watermark, logo distortion, subtitles, bad anatomy, extra fingers, deformed hands, deformed face, static frame, worst quality, noisy, grainy mess, split screen, collage",
+    "seed": 41,
+    "steps": 25,
+    "guidance": null,
+    "num_frames": 33,
+    "speed": 0.68,
+    "transition_in": "cut",
+    "sound_cues": [
+      "shimmer@0.4:-14",
+      "drop@1.8:-14"
+    ],
+    "status": "encoded",
+    "attempts": 0,
+    "qc": {},
+    "takes": [],
+    "selected_take": ""
+  },
+  {
+    "id": "s05",
+    "duration_s": 3.0,
+    "purpose": "Hero pack shot and brand moment.",
+    "action": "flacon centred in darkness, droplets on glass, slow push-in",
+    "camera": "centred symmetrical hero shot, 85mm, f/4, slow push-in",
+    "lighting": "black background, two thin vertical strip lights drawing bright edges on the glass, warm rim light",
+    "subject_refs": [
+      "orvea-edp"
+    ],
+    "prompt": "Centred symmetrical hero product shot of a tall rectangular luxury perfume bottle of thick crystal-clear glass with bevelled edges and a heavy glass base, filled with transparent amber-gold liquid, topped with a glossy polished black cylindrical cap, no text, no label, standing on a glossy black reflective surface in complete darkness. Fresh water droplets cover the glass. Two thin vertical strip lights draw bright clean highlight lines along the bevelled glass edges, a warm amber rim light makes the liquid glow. The camera slowly pushes in. Perfect reflection on the floor. Luxury advertising pack shot, photorealistic luxury perfume commercial, shot on ARRI Alexa 65 with a macro lens, shallow depth of field, cinematic color grading, deep blacks, high detail, real photography.",
+    "negative": "cartoon, CGI render, 3d render, illustration, painting, anime, plastic look, oversaturated, overexposed, blurry, out of focus, low quality, jpeg artifacts, flicker, jitter, warping, morphing, melting, deformed, distorted bottle, changing shape, extra objects, text, watermark, logo distortion, subtitles, bad anatomy, extra fingers, deformed hands, deformed face, static frame, worst quality, noisy, grainy mess, split screen, collage",
+    "seed": 51,
+    "steps": 25,
+    "guidance": null,
+    "num_frames": 33,
+    "speed": 0.68,
+    "transition_in": "dissolve",
+    "sound_cues": [
+      "boom@0.35:-3",
+      "shimmer@0.4:-8",
+      "pluck@0.5:-6"
+    ],
+    "status": "encoded",
+    "attempts": 0,
+    "qc": {},
+    "takes": [],
+    "selected_take": ""
+  }
+]

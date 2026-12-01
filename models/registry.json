@@ -1,0 +1,23 @@
+{
+  "models_dir": "/home/user/models_cache (env STUDIO_MODELS_DIR)",
+  "installed": [
+    {"id": "wan21_t2v_1.3b", "repo": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", "path": "Wan2.1-T2V-1.3B-Diffusers",
+     "size_gb": 28.9, "license": "Apache-2.0", "commercial": true, "role": "text-to-video, 480p 16fps",
+     "installed": "2026-12-01", "status": "working"},
+    {"id": "realesrgan_general_x4v3", "repo": "github.com/xinntao/Real-ESRGAN v0.2.5.0", "path": "realesrgan/realesr-general-x4v3.pth",
+     "sha256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+     "size_gb": 0.005, "license": "BSD-3-Clause", "commercial": true, "role": "4x video super-resolution",
+     "installed": "2026-12-01", "status": "working"}
+  ],
+  "rejected": [
+    {"repo": "nvidia/AnyFlow-Wan2.1-T2V-1.3B-Diffusers", "reason": "NVIDIA NSCLv1 non-commercial licence"},
+    {"repo": "facebook/musicgen-*", "reason": "CC-BY-NC weights"}
+  ],
+  "benchmarks": {
+    "machine": "4 vCPU Intel Xeon 2.1 GHz (AMX-bf16, AVX-512), 15 GB RAM, no GPU, torch 2.15.0+cpu, diffusers 0.43.0",
+    "text_encode_5_prompts_s": 67,
+    "wan21_1.3b_832x480_17f_s_per_step_cfg": 43,
+    "wan21_1.3b_vae_decode_17f_s": 187,
+    "realesrgan_x4_832x480_s_per_frame_under_load": 6.3
+  }
+}

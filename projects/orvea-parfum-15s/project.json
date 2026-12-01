@@ -1,0 +1,12 @@
+{
+  "title": "ORVÉA Parfum 15s",
+  "brief": "15-second photorealistic premium perfume commercial: realistic glass bottle, water droplets, macro photography, professional studio lighting, slow camera moves, cinematic sound design. First performance test of the studio.",
+  "format": "fhd",
+  "fps": 24,
+  "duration_s": 15,
+  "backend": "wan21_t2v_1.3b",
+  "codec": "h264",
+  "look": {"grade": "noir_gold", "grain": 3.0, "vignette": 1},
+  "sound": {"music": "procedural", "vo": null, "lufs": -14},
+  "endcard": {"brand": "ORVÉA", "tagline": "Eau de Parfum  ·  Light, held in glass", "delay": 0.4}
+}

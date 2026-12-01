@@ -1,0 +1,10 @@
+# AI studio: heavy / intermediate artefacts
+projects/*/embeds/
+projects/*/clips/*.npy
+projects/*/edit/*_sr.mp4
+projects/*/edit/*_conform.mp4
+models/weights/
+*.safetensors
+*.pth
+*.pt
+__pycache__/

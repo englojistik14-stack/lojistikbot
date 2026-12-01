@@ -1,0 +1,16 @@
+# torch/torchvision: install from https://download.pytorch.org/whl/cpu (or a CUDA index) first
+diffusers>=0.43
+transformers>=5.0
+accelerate
+sentencepiece
+ftfy
+safetensors
+protobuf
+huggingface_hub
+hf_xet
+imageio
+imageio-ffmpeg
+opencv-python-headless
+scipy
+numpy
+pillow

@@ -1,0 +1,12 @@
+{
+  "id": "orvea-edp",
+  "brand": "ORVÉA (fictional test brand)",
+  "name": "ORVÉA Eau de Parfum 100 ml",
+  "silhouette": "tall rectangular flacon, about 1:1.6 width-to-height, very thick clear glass base (one third of the height), softly bevelled vertical edges, flat front face",
+  "liquid": "transparent warm amber-gold perfume filling two thirds of the flacon",
+  "cap": "heavy cylindrical polished black cap, glossy, slightly narrower than the bottle",
+  "label": "none in generated footage; brand added in VFX end card only",
+  "prompt_fragment": "a tall rectangular luxury perfume bottle of thick crystal-clear glass with bevelled edges and a heavy glass base, filled with transparent amber-gold liquid, topped with a glossy polished black cylindrical cap, no text, no label",
+  "forbidden": ["text or letters on the bottle", "second bottle", "round or spherical bottle", "colour change of the liquid", "gold cap", "spray nozzle visible"],
+  "reference_images": []
+}
