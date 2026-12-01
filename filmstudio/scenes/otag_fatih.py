@@ -7,9 +7,10 @@ import math
 import bpy
 from mathutils import Vector
 
-from filmstudio import camera, core, human, props, wardrobe
+from filmstudio import camera, characters, core, face, human, props, wardrobe
 
 FPS = 24
+HAIR_Q = 0.8
 FRAMES = 120
 LINE = "Korku, bir hükümdarın en büyük düşmanıdır."
 LINE_START, LINE_DUR = 0.8, 3.6
@@ -45,36 +46,15 @@ def build(spec: core.RenderSpec):
     rim.data.color = (0.55, 0.65, 1.0)
     core.look_at(rim, (0, 0.35, 1.6))
 
-    # --- FATIH_01
+    # --- FATIH_01 (QA geçiş 10 karakteri)
     head_c = Vector((0, 0.36, 1.62))
     rig = human.build_upper_rig("FATIH_rig", Vector((0, 0, 0)), head_c.z)
     rig.arm.location = (0, head_c.y, 0)
-    head_root = bpy.data.objects.new("head_root", None)
-    bpy.context.collection.objects.link(head_root)
-    head_root.location = head_c
-    head = human.build_head("FATIH_head", FATIH_01)
-    head.parent = head_root
-    skin = head.data.materials[0]
-    eyes, lids = human.build_eyes(head, FATIH_01, head_root)
-    for o in eyes + lids:
-        o.location += Vector((0, 0, 0))
-    mouth = human.build_mouth_interior(head, FATIH_01, head_root)
-    human.build_ears(FATIH_01, head_root, skin)
-    tb, cap = wardrobe.turban(center=(0, 0.01, 0.066), size=(0.104, 0.118, 0.074))
-    for o in (tb, cap):
-        o.parent = head_root
-    # saç / sakal / kaşlar (kısa koyu sakal)
-    human.add_hair(head, "beard", "Beard", count=4200, length=FATIH_01.beard_len, children=10, align=(0, 0.0, -0.9), normal=0.45, clump=0.35)
-    human.add_hair(head, "moustache", "Moustache", count=900, length=0.011, children=8, align=(0, 0, -0.8), normal=0.3, clump=0.3)
-    human.add_hair(head, "brow_L", "BrowL", count=260, length=0.007, children=6, align=(0.7, 0, 0.2), normal=0.25, clump=0.1, radius=0.00006)
-    human.add_hair(head, "brow_R", "BrowR", count=260, length=0.007, children=6, align=(-0.7, 0, 0.2), normal=0.25, clump=0.1, radius=0.00006)
-    human.parent_to_bone(head_root, rig.arm, "head")
-    nk = wardrobe.neck(skin)
-    nk.location = (0, head_c.y + 0.018, head_c.z - 0.115)
-    human.parent_to_bone(nk, rig.arm, "neck")
-    body = wardrobe.kaftan()
-    body.location = (0, head_c.y, head_c.z)
-    human.parent_to_bone(body, rig.arm, "chest")
+    ch = characters.fatih(head_c, hair_quality=HAIR_Q)
+    head, eyes, mouth = ch["head"], ch["eyes"], ch["mouth"]
+    human.parent_to_bone(ch["root"], rig.arm, "head")
+    human.parent_to_bone(ch["neck"], rig.arm, "neck")
+    human.parent_to_bone(ch["body"], rig.arm, "chest")
 
     # --- performans: haritaya eğik baş → yavaşça kalkan bakış, nefes, göz kırpma, dudak senkronu
     pb = rig.arm.pose.bones
@@ -104,7 +84,7 @@ def build(spec: core.RenderSpec):
         for f, ex in ((1, 14), (22, 14), (46, -2), (120, -3)):
             e.rotation_euler = (math.radians(ex), 0, 0)
             e.keyframe_insert("rotation_euler", frame=f)
-    human.key_blinks(lids, [34, 92], FPS)
+    face.key_blinks(head, [34, 92])
     track = human.viseme_track(LINE, LINE_START, LINE_DUR)
     human.key_lipsync(head, mouth.get("teeth_lower"), track, FPS)
     keys = head.data.shape_keys.key_blocks

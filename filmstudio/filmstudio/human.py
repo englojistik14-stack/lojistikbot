@@ -432,6 +432,7 @@ def build_upper_rig(name: str, origin: Vector, head_center_z: float):
 
 
 def parent_to_bone(ob, arm, bone):
+    bpy.context.view_layer.update()  # yeni atanan konum matrix_world'e yansısın
     mw = ob.matrix_world.copy()
     ob.parent = arm
     ob.parent_type = "BONE"

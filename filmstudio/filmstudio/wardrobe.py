@@ -62,7 +62,7 @@ def turban(center=(0, 0.012, 0.072), size=(0.118, 0.13, 0.085), folds=15, cap_co
     return ob, cap
 
 
-def kaftan(chest_z=-0.33, color=(0.24, 0.025, 0.035), inner=(0.55, 0.42, 0.22)):
+def kaftan(chest_z=-0.33, color=(0.11, 0.012, 0.02), inner=(0.45, 0.33, 0.16)):
     """Gövde + omuzlar + kollar (eller arkada). Kadife brokar kaftan, altın işlemeli entari yakası."""
     bm = bmesh.new()
     rings, segs = 40, 96
@@ -72,7 +72,7 @@ def kaftan(chest_z=-0.33, color=(0.24, 0.025, 0.035), inner=(0.55, 0.42, 0.22)):
         z = -0.17 - t * 0.75
         # omuz profili: boyundan hızla genişler
         w = 0.07 + 0.17 * min(1, (t / 0.13) ** 0.6) - 0.02 * max(0, t - 0.5)
-        dpt = 0.06 + 0.075 * min(1, (t / 0.15) ** 0.7)
+        dpt = 0.055 + 0.06 * min(1, (t / 0.15) ** 0.7)
         drop = 0.06 * min(1, t / 0.13)
         row = []
         for j in range(segs):
@@ -88,7 +88,7 @@ def kaftan(chest_z=-0.33, color=(0.24, 0.025, 0.035), inner=(0.55, 0.42, 0.22)):
     body = _mesh_from_bm("kaftan", bm)
     sub = body.modifiers.new("Subsurf", "SUBSURF")
     sub.levels, sub.render_levels = 1, 1
-    body.data.materials.append(M.fabric("KaftanVelvet", color=color, sheen=0.85, roughness=0.65, weave=420, pattern="brocade"))
+    body.data.materials.append(M.fabric("KaftanVelvet", color=color, sheen=0.85, roughness=0.65, weave=420, pattern="brocade", pattern_scale=46.0, pattern_strength=0.3))
     # kollar: omuzdan aşağı-geriye (eller sırtta kavuşur)
     for side in (1, -1):
         pts = [Vector((side * 0.215, 0.02, -0.25)), Vector((side * 0.24, 0.06, -0.5)), Vector((side * 0.16, 0.16, -0.7))]
