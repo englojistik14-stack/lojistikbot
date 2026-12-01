@@ -135,6 +135,8 @@ def hair(name="Hair", melanin=0.92, redness=0.25, roughness=0.32):
     h.inputs["Radial Roughness"].default_value = 0.4
     if "Random Roughness" in h.inputs:
         h.inputs["Random Roughness"].default_value = 0.3
+    if "Random Color" in h.inputs:  # tel tel melanin farkı
+        h.inputs["Random Color"].default_value = 0.14
     m.link(h, 0, m.out, "Surface")
     return m.mat
 

@@ -318,7 +318,7 @@ def build_ears(p: FaceParams, parent, skin_mat):
     return ears
 
 
-def add_hair(head, group, name, count, length, children=10, melanin=0.95, align=(0, 0, -0.5), normal=0.5, clump=0.3, rough=0.0015, radius=0.00009):
+def add_hair(head, group, name, count, length, children=10, melanin=0.95, align=(0, 0, -0.5), normal=0.5, clump=0.3, rough=0.0015, radius=0.00009, length_group=None, kink=0.0):
     """Parçacık tabanlı saç/sakal (Cycles'ta kalın eğri olarak render edilir)."""
     mod = head.modifiers.new(name, "PARTICLE_SYSTEM")
     psys = head.particle_systems[-1]
@@ -346,7 +346,12 @@ def add_hair(head, group, name, count, length, children=10, melanin=0.95, align=
     st.display_step = 3
     st.render_step = 4
     psys.vertex_group_density = group
-    psys.vertex_group_length = group
+    psys.vertex_group_length = length_group or group
+    if kink > 0:  # tutam dalgalanması
+        st.kink = "WAVE"
+        st.kink_amplitude = kink
+        st.kink_frequency = 3.0
+        st.kink_shape = 0.2
     _calibrate_length(head, psys, length)
     mat = M.hair(f"{name}_mat", melanin=melanin)
     head.data.materials.append(mat)

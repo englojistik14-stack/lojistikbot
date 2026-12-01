@@ -159,8 +159,8 @@ class Head:
         out += p.brow * g2(ax, z, 0.03, p.eye_z + 0.021, 0.022, 0.0075)
         # elmacık kemikleri, göz altı oluğu, yanak çukuru
         out += p.cheek * g2(ax, z, 0.046, -0.004, 0.017, 0.014)
-        out -= 0.0012 * g2(ax, z, 0.021, p.eye_z - 0.016, 0.009, 0.004)
-        out -= 0.0022 * g2(ax, z, 0.05, -0.042, 0.014, 0.014)
+        out -= 0.0019 * g2(ax, z, 0.021, p.eye_z - 0.015, 0.009, 0.0035)
+        out -= 0.0036 * g2(ax, z, 0.05, -0.04, 0.013, 0.013)
         # burun
         N = interp(N_T, z)
         if N > 0:
@@ -168,6 +168,8 @@ class Head:
             hook = p.nose_hook * g2(0, z, 0, 0.0, 1, 0.012)
             prof = (N * p.nose_proj / 0.029 + hook)
             out += prof * math.exp(-((ax / nw) ** 2.2))
+        # burun ucu: iki tepeli kıkırdak (domal) yapı
+        out += 0.0011 * g2(ax, z, 0.0042, -0.0235, 0.0028, 0.0035)
         # burun kanatları + kanat oluğu + delikler
         ala = g2(ax, z, p.nose_w - 0.0025, -0.0295, 0.0058, 0.0055)
         out += 0.0105 * ala
@@ -206,7 +208,7 @@ class Head:
         out = 0.0
         out -= 0.0035 * g2(ax, z, 0.07, 0.045, 0.02, 0.018)  # şakak çukuru
         out += 0.0035 * g2(ax, z, 0.064, 0.0, 0.02, 0.012)  # elmacık kavsi
-        out += 0.0025 * g2(ax, z, 0.058, -0.072, 0.02, 0.012) * (p.jaw_w)  # çene açısı (gonion)
+        out += 0.0042 * g2(ax, z, 0.058, -0.074, 0.016, 0.01) * (p.jaw_w)  # çene açısı (gonion)
         return side * out
 
     def eye_center(self, side):
@@ -451,7 +453,7 @@ def _skin_tint(ob, H: Head):
 def _groups(ob, H: Head, eyes, lid_rings):
     p = H.p
     me = ob.data
-    G = {k: ob.vertex_groups.new(name=k) for k in ("beard", "moustache", "brow_L", "brow_R", "lash_L", "lash_R", "sideburn")}
+    G = {k: ob.vertex_groups.new(name=k) for k in ("beard", "beard_len", "moustache", "brow_L", "brow_R", "lash_L", "lash_R", "sideburn")}
     for v in me.vertices:
         x, y, z = v.co
         ax = abs(x)
@@ -464,6 +466,8 @@ def _groups(ob, H: Head, eyes, lid_rings):
         w *= 1 - 0.55 * g2(ax, z, 0.0, mz - 0.017, 0.007, 0.004)  # dudak altı (soul patch seyrek)
         if w > 0.03:
             G["beard"].add([v.index], w, "REPLACE")
+            ln = 0.55 + 0.45 * sstep(-0.05, -0.1, z) * sstep(0.05, 0.015, ax)  # çene ucu daha uzun
+            G["beard_len"].add([v.index], ln, "REPLACE")
         mw = g2(ax, z, 0.011, H.upper_vermilion(x) + 0.006, 0.019, 0.0042) * (1 - g2(ax, z, 0, -0.045, 0.0035, 0.004) * 0.5) if front and y < -0.07 else 0
         if mw > 0.05:
             G["moustache"].add([v.index], mw, "REPLACE")

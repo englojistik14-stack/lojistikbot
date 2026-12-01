@@ -12,10 +12,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bpy
 from mathutils import Vector
 
-from filmstudio import core, face, human, materials as M, wardrobe
+from filmstudio import core, face, human, materials as M, skin_detail, wardrobe
 
 FATIH_01 = face.HeadParams(
-    nose_proj=0.033, nose_hook=0.004, nose_w=0.0178, jaw_w=1.0, cheek=0.005, brow=0.0045,
+    nose_proj=0.033, nose_hook=0.004, nose_w=0.0182, jaw_w=1.03, cheek=0.0062, brow=0.0058,
     skin=(0.42, 0.245, 0.155), iris=(0.055, 0.028, 0.012),
 )
 
@@ -27,13 +27,17 @@ def build_character(origin=Vector((0, 0, 1.62)), params=FATIH_01, hair_quality=1
     head, H, eyes = face.build_head("FATIH_head", params)
     head.parent = root
     skin = head.data.materials[0]
+    skin_detail.apply_to_skin(skin, params)
     eye_objs = face.build_eyes(head, H, eyes, root)
     mouth = face.build_mouth(H, root)
-    face.build_ears(H, root, skin)
+    for e in face.build_ears(H, root, skin):
+        a = e.data.color_attributes["skin_tint"]
+        for d in a.data:
+            d.color = (1.02, 0.8, 0.76, 1)  # kulaklar daha kanlı/kırmızımsı
     for o in wardrobe.wound_turban():
         o.parent = root
     hq = hair_quality
-    human.add_hair(head, "beard", "Beard", count=int(11000 * hq), length=0.016, children=8, align=(0, -0.12, -1.0), normal=0.45, clump=0.55, rough=0.0018, radius=0.0001, melanin=params.hair_melanin)
+    human.add_hair(head, "beard", "Beard", length_group="beard_len", kink=0.0007, count=int(11000 * hq), length=0.018, children=8, align=(0, -0.12, -1.0), normal=0.45, clump=0.55, rough=0.0018, radius=0.0001, melanin=params.hair_melanin)
     human.add_hair(head, "beard", "BeardFill", count=int(5000 * hq), length=0.012, children=6, align=(0, -0.5, -1.0), normal=0.35, clump=0.5, rough=0.0012, radius=0.0001, melanin=params.hair_melanin)
     human.add_hair(head, "moustache", "Moustache", count=int(1800 * hq), length=0.011, children=8, align=(0, 0.1, -1.0), normal=0.35, clump=0.55, rough=0.001, radius=0.00009, melanin=params.hair_melanin)
     human.add_hair(head, "sideburn", "Sideburn", count=int(1200 * hq), length=0.012, children=6, align=(0, 0.3, -1.0), normal=0.4, clump=0.35, radius=0.00007, melanin=params.hair_melanin)
