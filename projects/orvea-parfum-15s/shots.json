@@ -78,11 +78,42 @@
       "drop@1.0:-2",
       "riser@1.6:-12"
     ],
-    "status": "encoded",
-    "attempts": 0,
-    "qc": {},
-    "takes": [],
-    "selected_take": ""
+    "status": "qc_pass",
+    "attempts": 1,
+    "qc": {
+      "auto_pass": true,
+      "auto_issues": [],
+      "metrics": {
+        "frames": 29,
+        "sharpness": 141.99,
+        "flicker": 0.227,
+        "jitter": 0.315,
+        "warp_error": 1.054,
+        "motion": 1.904,
+        "frozen_ratio": 0.0,
+        "clipped_highlights": 0.0002,
+        "crushed_shadows": 0.1639,
+        "color_drift": 0.045
+      },
+      "contact_sheet": "/home/user/lojistikbot/projects/orvea-parfum-15s/qc/s02_t1_sheet.jpg",
+      "visual": {
+        "scores": {
+          "realism": 8.5,
+          "anatomy": 10,
+          "motion": 8,
+          "product_fidelity": 9,
+          "lighting": 7.5,
+          "cinematic": 8
+        },
+        "overall": 8.5,
+        "notes": "Convincing high-speed liquid physics: Worthington jet, rebound droplet, concentric ripples with gold backlight. Slightly underexposed, so lift in the grade. f5 has a dark cavity blob that reads fine in motion. No product in shot (N/A)."
+      },
+      "final_pass": true
+    },
+    "takes": [
+      "projects/orvea-parfum-15s/clips/s02_t1.mp4"
+    ],
+    "selected_take": "projects/orvea-parfum-15s/clips/s02_t1.mp4"
   },
   {
     "id": "s03",
