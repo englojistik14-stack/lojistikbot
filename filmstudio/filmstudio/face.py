@@ -66,7 +66,7 @@ class HeadParams:
     eye_z: float = 0.02
     eye_x: float = 0.0315
     eye_r: float = 0.0122
-    fissure_w: float = 0.0156  # badem yarığın yarı genişliği
+    fissure_w: float = 0.0149  # badem yarığın yarı genişliği
     fissure_up: float = 0.0049
     fissure_dn: float = 0.0048
     canthal_tilt: float = 0.0012  # dış köşe yukarı
@@ -160,6 +160,7 @@ class Head:
         # elmacık kemikleri, göz altı oluğu, yanak çukuru
         out += p.cheek * g2(ax, z, 0.046, -0.004, 0.017, 0.014)
         out -= 0.0019 * g2(ax, z, 0.021, p.eye_z - 0.015, 0.009, 0.0035)
+        out += 0.0009 * g2(ax, z, p.eye_x + 0.002, p.eye_z - p.fissure_dn - 0.0032, 0.011, 0.0022)  # göz altı torbası
         out -= 0.0036 * g2(ax, z, 0.05, -0.04, 0.013, 0.013)
         # burun
         N = interp(N_T, z)
@@ -226,7 +227,7 @@ class Head:
         Pb = interp(P_T, p.eye_z)
         front = F + (Pb - F) * math.exp(-((ex / 0.046) ** 2))
         # kornea tepesi çevredeki deri düzleminin ~3 mm gerisinde
-        yc = -(front - 0.003 - p.eye_r)
+        yc = -(front - 0.0043 - p.eye_r)  # kornea tepesi deri düzleminin ≈4 mm gerisinde
         return Vector((ex, yc, p.eye_z))
 
     def fissure(self, x, z, side):
@@ -431,7 +432,7 @@ def _skin_tint(ob, H: Head):
         r = g = b = 1.0
         # kılcal kızarıklık: yanaklar, burun, kulak önü
         red = 0.55 * g2(ax, z, 0.042, -0.012, 0.018, 0.018) + 0.7 * g2(ax, z, 0.0, -0.022, 0.011, 0.018) + 0.25 * g2(ax, z, 0.0, 0.05, 0.03, 0.02)
-        r, g, b = r + 0.04 * red, g - 0.13 * red, b - 0.1 * red
+        r, g, b = r + 0.02 * red, g - 0.07 * red, b - 0.06 * red
         # dudak (vermilion)
         if ax < p.mouth_w * 1.05 and H.lower_vermilion(x) - 0.0008 < z < H.upper_vermilion(x) + 0.0006 and y < -0.07:
             k = max(0.0, 1 - (ax / (p.mouth_w * 1.05)) ** 6)
@@ -646,6 +647,17 @@ def build_eyes(head, H: Head, eyes, parent):
         co.visible_shadow = False  # göz küresini karartmasın
         co.parent = e
         e.parent = parent
+        u = -0.96
+        cx = s * (p.eye_x + u * p.fissure_w)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=1.0, location=(cx + s * 0.0012, ec.y - p.eye_r * 0.78, p.eye_z - 0.0004))
+        car = bpy.context.object
+        car.name = f"caruncle_{tag}"
+        car.scale = (0.0016, 0.0013, 0.0019)
+        bpy.ops.object.shade_smooth()
+        cm2 = M.NB("Caruncle")
+        cm2.bsdf(**{"Base Color": (0.62, 0.28, 0.27, 1), "Roughness": 0.18, "Subsurface Weight": 0.5, "Subsurface Scale": 0.002, "Coat Weight": 0.6})
+        car.data.materials.append(cm2.mat)
+        car.parent = parent
         e.rotation_mode = "XYZ"
         out.append(e)
     return out

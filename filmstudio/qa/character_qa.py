@@ -16,7 +16,7 @@ from filmstudio import core, face, human, materials as M, skin_detail, wardrobe
 
 FATIH_01 = face.HeadParams(
     nose_proj=0.033, nose_hook=0.004, nose_w=0.0182, jaw_w=1.03, cheek=0.0062, brow=0.0058,
-    skin=(0.42, 0.245, 0.155), iris=(0.055, 0.028, 0.012),
+    skin=(0.4, 0.25, 0.16), iris=(0.04, 0.022, 0.01),
 )
 
 
@@ -43,8 +43,8 @@ def build_character(origin=Vector((0, 0, 1.62)), params=FATIH_01, hair_quality=1
     human.add_hair(head, "sideburn", "Sideburn", count=int(1200 * hq), length=0.012, children=6, align=(0, 0.3, -1.0), normal=0.4, clump=0.35, radius=0.00007, melanin=params.hair_melanin)
     human.add_hair(head, "brow_L", "BrowL", count=int(700 * hq), length=0.0075, children=5, align=(1.0, 0, 0.35), normal=0.3, clump=0.15, rough=0.0004, radius=0.000055, melanin=params.hair_melanin)
     human.add_hair(head, "brow_R", "BrowR", count=int(700 * hq), length=0.0075, children=5, align=(-1.0, 0, 0.35), normal=0.3, clump=0.15, rough=0.0004, radius=0.000055, melanin=params.hair_melanin)
-    human.add_hair(head, "lash_L", "LashL", count=int(320 * hq), length=0.0085, children=2, align=(0.25, -1.0, 0.55), normal=0.3, clump=0.35, rough=0.0003, radius=0.00009, melanin=1.0)
-    human.add_hair(head, "lash_R", "LashR", count=int(320 * hq), length=0.0085, children=2, align=(-0.25, -1.0, 0.55), normal=0.3, clump=0.35, rough=0.0003, radius=0.00009, melanin=1.0)
+    human.add_hair(head, "lash_L", "LashL", count=int(190 * hq), length=0.0085, children=2, align=(0.25, -1.0, 0.55), normal=0.3, clump=0.55, rough=0.0003, radius=0.00006, melanin=1.0)
+    human.add_hair(head, "lash_R", "LashR", count=int(190 * hq), length=0.0085, children=2, align=(-0.25, -1.0, 0.55), normal=0.3, clump=0.55, rough=0.0003, radius=0.00006, melanin=1.0)
     nk = wardrobe.neck_v2(skin)
     nk.parent = root
     body = wardrobe.kaftan()
@@ -108,6 +108,15 @@ def main():
 
     for v in views:
         shoot(v, VIEWS[v])
+    if "--macro" in sys.argv:
+        cd.lens, cd.dof.aperture_fstop = 100, 8.0
+        eyeL = origin + Vector((0.034, -0.085, 0.008))
+        cam.location = eyeL + Vector((-0.06, -0.2, 0.01))
+        core.look_at(cam, eyeL)
+        cd.dof.focus_distance = (cam.location - eyeL).length
+        s.render.filepath = os.path.join(out, "macro_eye_cheek.png")
+        bpy.ops.render.render(write_still=True)
+        cd.lens, cd.dof.aperture_fstop = 85, 5.6
     if "--expr" in sys.argv:
         tests = {"expr_A": {"jaw_open": 0.8, "lips_wide": 0.2}, "expr_O": {"jaw_open": 0.45, "lips_round": 0.9},
                  "expr_M": {"lips_press": 1.0}, "expr_blink": {"blink_L": 1.0, "blink_R": 1.0},

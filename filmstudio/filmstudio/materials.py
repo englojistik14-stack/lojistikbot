@@ -112,10 +112,42 @@ def eye(name="Eye", iris=(0.09, 0.045, 0.02)):
     front.inputs[1].default_value = 0.0
     m.link(sep, "Y", front, 0)
     r = m.ramp(ln, "Value", [(0.0, (0.0, 0.0, 0.0)), (0.15, (0.0, 0.0, 0.0)), (0.18, tuple(c * 1.6 for c in iris)), (0.32, iris), (0.44, tuple(c * 0.55 for c in iris)), (0.48, (0.025, 0.018, 0.012)), (0.53, (0.66, 0.6, 0.55)), (1.0, (0.72, 0.64, 0.6))], loc=(-120, 0))
+    # iris lifleri: açıya bağlı 1B gürültü (radyal çizgiler)
+    ang = m.n("ShaderNodeMath", (-500, -400), operation="ARCTAN2")
+    m.link(sep, "Z", ang, 0)
+    m.link(sep, "X", ang, 1)
+    fib = m.n("ShaderNodeTexNoise", (-320, -400), noise_dimensions="1D", Scale=38.0, Detail=4.0)
+    m.link(ang, "Value", fib, "W")
+    band = m.n("ShaderNodeMapRange", (-320, -600), **{"From Min": 0.16, "From Max": 0.46})
+    m.link(ln, "Value", band, "Value")
+    bandm = m.n("ShaderNodeMath", (-120, -600), operation="PINGPONG")
+    bandm.inputs[1].default_value = 0.5
+    m.link(band, "Result", bandm, 0)
+    fibmul = m.n("ShaderNodeMath", (60, -450), operation="MULTIPLY")
+    m.link(fib, "Fac", fibmul, 0)
+    m.link(bandm, "Value", fibmul, 1)
+    irisd = m.n("ShaderNodeMix", (200, -100), data_type="RGBA", blend_type="OVERLAY")
+    m.link(fibmul, "Value", irisd, "Factor")
+    m.link(r, "Color", irisd, "A")
+    irisd.inputs["B"].default_value = (0.85, 0.65, 0.38, 1)
+    fibmul.inputs[1].default_value = 1.0
+    boost = m.n("ShaderNodeMath", (120, -300), operation="MULTIPLY")
+    boost.inputs[1].default_value = 1.7
+    m.link(fibmul, "Value", boost, 0)
+    m.link(boost, "Value", irisd, "Factor")
+    # sklera: kenarlara doğru hafif kırmızımsı/sarımsı
+    scl = m.ramp(ln, "Value", [(0.5, (0.55, 0.48, 0.43)), (0.85, (0.52, 0.4, 0.37))], loc=(-120, 250))
     mix = m.n("ShaderNodeMix", (200, 100), data_type="RGBA")
     m.link(front, "Value", mix, "Factor")
-    mix.inputs["A"].default_value = (0.7, 0.62, 0.58, 1)
-    m.link(r, "Color", mix, "B")
+    mix.inputs["A"].default_value = (0.5, 0.42, 0.38, 1)
+    sclmix = m.n("ShaderNodeMix", (380, 150), data_type="RGBA")
+    lim = m.n("ShaderNodeMath", (200, 300), operation="GREATER_THAN")
+    lim.inputs[1].default_value = 0.5
+    m.link(ln, "Value", lim, 0)
+    m.link(lim, "Value", sclmix, "Factor")
+    m.link(irisd, "Result", sclmix, "A")
+    m.link(scl, "Color", sclmix, "B")
+    m.link(sclmix, "Result", mix, "B")
     m.link(mix, "Result", b, "Base Color")
     return m.mat
 

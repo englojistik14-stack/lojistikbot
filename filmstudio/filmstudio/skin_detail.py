@@ -165,7 +165,7 @@ def _to_image(name, arr, non_color=True):
     return im
 
 
-def apply_to_skin(mat, p: HeadParams, res=2048, strength=0.55):
+def apply_to_skin(mat, p: HeadParams, res=2048, strength=0.9):
     """Detay haritalarını mevcut cilt malzemesine bağlar (önden yansıtma + yan maske)."""
     height, alb, rough = build_maps(p, res)
     ih = _to_image("skin_height", height)
