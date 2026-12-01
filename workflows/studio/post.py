@@ -125,14 +125,14 @@ def conform_shot(src: Path, out: Path, *, native_fps: int, target_fps: int, spee
     vf = ",".join([
         f"setpts={pts:.4f}*PTS",
         interp_f,
-        "tpad=stop_mode=clone:stop_duration=0.4",   # cover the last source frame's duration
+        f"tpad=stop={target_fps}:stop_mode=clone,fps={target_fps}",   # cover the last source frame; exact length via -frames:v
         f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos",
         f"crop={width}:{height}",
         LOOKS.get(look, LOOKS["neutral_premium"]),
         "format=yuv420p",
     ])
     run([FFMPEG, "-y", "-loglevel", "error", "-r", str(native_fps), "-i", str(src), "-vf", vf,
-         "-t", f"{duration:.3f}", "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "12",
+         "-frames:v", str(round(duration * target_fps)), "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "12",
          str(out)])
     return out
 
