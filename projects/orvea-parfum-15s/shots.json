@@ -256,10 +256,41 @@
       "shimmer@0.4:-8",
       "pluck@0.5:-6"
     ],
-    "status": "encoded",
-    "attempts": 0,
-    "qc": {},
-    "takes": [],
-    "selected_take": ""
+    "status": "qc_pass",
+    "attempts": 1,
+    "qc": {
+      "auto_pass": true,
+      "auto_issues": [],
+      "metrics": {
+        "frames": 33,
+        "sharpness": 1152.47,
+        "flicker": 0.146,
+        "jitter": 0.286,
+        "warp_error": 0.658,
+        "motion": 0.655,
+        "frozen_ratio": 0.0,
+        "clipped_highlights": 0.0051,
+        "crushed_shadows": 0.1913,
+        "color_drift": 0.02
+      },
+      "contact_sheet": "/home/user/lojistikbot/projects/orvea-parfum-15s/qc/s05_t1_sheet.jpg",
+      "visual": {
+        "scores": {
+          "realism": 8.5,
+          "anatomy": 10,
+          "motion": 6.5,
+          "product_fidelity": 6.5,
+          "lighting": 8.5,
+          "cinematic": 8
+        },
+        "overall": 8.0,
+        "notes": "Convincing hero pack shot: strip-light edges, wet reflective floor, stable geometry within the shot. Cross-shot inconsistency: this flacon is wider with a stepped two-tier cap and visible dip tube, while s03 is slimmer. Text-to-video cannot lock product identity, so use keyframe I2V or a reference adapter on GPU. The push-in is barely perceptible."
+      },
+      "final_pass": true
+    },
+    "takes": [
+      "projects/orvea-parfum-15s/clips/s05_t1.mp4"
+    ],
+    "selected_take": "projects/orvea-parfum-15s/clips/s05_t1.mp4"
   }
 ]

@@ -177,8 +177,14 @@ def endcard_overlay(width: int, height: int, brand: str, tagline: str, out_png: 
     sub_font = sub_font or font
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    big = ImageFont.truetype(str(font), int(height * 0.085))
-    small = ImageFont.truetype(str(sub_font), int(height * 0.026))
+    big = ImageFont.truetype(str(font), int(height * 0.07))
+    small = ImageFont.truetype(str(sub_font), int(height * 0.024))
+    # dark gradient under the type so it reads over the product reflection
+    grad = Image.new("L", (1, height))
+    for yy in range(height):
+        k = max(0.0, (yy / height - 0.68) / 0.32)
+        grad.putpixel((0, yy), int(215 * min(1.0, k) ** 1.4))
+    img.paste((0, 0, 0, 255), (0, 0, width, height), grad.resize((width, height)))
 
     def tracked(text, f, y, track, fill):
         widths = [d.textlength(ch, font=f) for ch in text]
@@ -188,12 +194,14 @@ def endcard_overlay(width: int, height: int, brand: str, tagline: str, out_png: 
             d.text((x, y), ch, font=f, fill=fill)
             x += w + track
 
-    y = int(height * 0.74)
+    y = int(height * 0.79)
+    txt = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    d = ImageDraw.Draw(txt)
     tracked(brand.upper(), big, y, int(height * 0.022), (240, 226, 196, 255))
     if tagline:
-        tracked(tagline.upper(), small, y + int(height * 0.115), int(height * 0.009), (220, 214, 200, 230))
-    glow = img.filter(ImageFilter.GaussianBlur(height * 0.006))
-    out = Image.alpha_composite(glow, img)
+        tracked(tagline.upper(), small, y + int(height * 0.095), int(height * 0.009), (220, 214, 200, 230))
+    glow = txt.filter(ImageFilter.GaussianBlur(height * 0.006))
+    out = Image.alpha_composite(Image.alpha_composite(img, glow), txt)
     out_png.parent.mkdir(parents=True, exist_ok=True)
     out.save(out_png)
     return out_png
