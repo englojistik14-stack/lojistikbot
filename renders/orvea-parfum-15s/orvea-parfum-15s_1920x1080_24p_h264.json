@@ -1,0 +1,13 @@
+{
+  "native_resolution": "832x480",
+  "native_fps": 16,
+  "delivery_resolution": "1920x1080",
+  "delivery_fps": 24,
+  "upscaled": true,
+  "super_resolution": "Real-ESRGAN realesr-general-x4v3 (blended)",
+  "frame_interpolation": "ffmpeg minterpolate (MCI, bidirectional)",
+  "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+  "model_license": "Apache-2.0 (commercial use allowed)",
+  "duration_s": 15.0,
+  "post_seconds": 58.8
+}

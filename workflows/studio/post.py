@@ -172,38 +172,52 @@ def assemble(clips: list[Path], transitions: list[str], durations: list[float], 
 
 
 def endcard_overlay(width: int, height: int, brand: str, tagline: str, out_png: Path,
-                    font: Path | None = None, sub_font: Path | None = None) -> Path:
+                    font: Path | None = None, sub_font: Path | None = None,
+                    layout: str = "right") -> Path:
     """Typography for the pack-shot / end card, rendered with Pillow for proper
-    tracking (letter-spacing) and anti-aliasing."""
+    tracking (letter-spacing) and anti-aliasing.
+
+    layout "right": brand block centred in the right third (keeps a centred
+    product clear). layout "bottom": centred lower third over a dark gradient.
+    Tagline segments separated by "·" are stacked on their own lines.
+    """
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
     font = font or _font("CormorantGaramond")
     sub_font = sub_font or font
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    big = ImageFont.truetype(str(font), int(height * 0.07))
-    small = ImageFont.truetype(str(sub_font), int(height * 0.024))
-    # dark gradient under the type so it reads over the product reflection
-    grad = Image.new("L", (1, height))
-    for yy in range(height):
-        k = max(0.0, (yy / height - 0.68) / 0.32)
-        grad.putpixel((0, yy), int(215 * min(1.0, k) ** 1.4))
-    img.paste((0, 0, 0, 255), (0, 0, width, height), grad.resize((width, height)))
+    big = ImageFont.truetype(str(font), int(height * 0.075))
+    small = ImageFont.truetype(str(sub_font), int(height * 0.022))
+    if layout == "bottom":
+        grad = Image.new("L", (1, height))
+        for yy in range(height):
+            k = max(0.0, (yy / height - 0.68) / 0.32)
+            grad.putpixel((0, yy), int(215 * min(1.0, k) ** 1.4))
+        img.paste((0, 0, 0, 255), (0, 0, width, height), grad.resize((width, height)))
+        cx, y0 = width / 2, int(height * 0.79)
+    else:
+        cx, y0 = width * 0.79, int(height * 0.40)
+
+    txt = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    d = ImageDraw.Draw(txt)
 
     def tracked(text, f, y, track, fill):
         widths = [d.textlength(ch, font=f) for ch in text]
         total = sum(widths) + track * (len(text) - 1)
-        x = (width - total) / 2
+        x = cx - total / 2
         for ch, w in zip(text, widths):
             d.text((x, y), ch, font=f, fill=fill)
             x += w + track
 
-    y = int(height * 0.79)
-    txt = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    d = ImageDraw.Draw(txt)
-    tracked(brand.upper(), big, y, int(height * 0.022), (240, 226, 196, 255))
-    if tagline:
-        tracked(tagline.upper(), small, y + int(height * 0.095), int(height * 0.009), (220, 214, 200, 230))
+    tracked(brand.upper(), big, y0, int(height * 0.022), (240, 226, 196, 255))
+    y = y0 + int(height * 0.115)
+    lines = [t.strip() for t in tagline.split("·")] if layout != "bottom" else [tagline]
+    if layout != "bottom":                      # hairline rule between brand and tagline
+        d.line([(cx - height * 0.05, y - height * 0.018), (cx + height * 0.05, y - height * 0.018)],
+               fill=(200, 170, 110, 200), width=max(1, height // 900))
+    for line in filter(None, lines):
+        tracked(line.upper(), small, y, int(height * 0.010), (220, 214, 200, 230))
+        y += int(height * 0.045)
     glow = txt.filter(ImageFilter.GaussianBlur(height * 0.006))
     out = Image.alpha_composite(Image.alpha_composite(img, glow), txt)
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -232,7 +246,7 @@ def finish(picture: Path, audio: Path, overlay: Path | None, overlay_start: floa
               f"[base][ov]overlay=0:0:shortest=1,format=yuv420p[v]")
     else:
         fc = f"[0:v]{chain},format=yuv420p[v]"
-    fc += f";[1:a]loudnorm=I={lufs}:TP=-1.0:LRA=9[a]"
+    fc += f";[1:a]loudnorm=I={lufs}:TP=-1.5:LRA=9,alimiter=limit=0.84:level=false,aresample=48000[a]"  # true-peak safety
     run([FFMPEG, "-y", "-loglevel", "error", *inputs, "-filter_complex", fc, "-map", "[v]",
          "-map", "[a]", *config.CODECS[codec], "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
          "-shortest", str(out)])

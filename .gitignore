@@ -9,3 +9,4 @@ models/weights/
 *.pt
 __pycache__/
 projects/*/logs/
+projects/*/edit/picture_lock.mp4

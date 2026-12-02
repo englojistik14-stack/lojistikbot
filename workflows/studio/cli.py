@@ -168,7 +168,8 @@ def cmd_post(a):
     ec = meta.get("endcard", {})
     overlay = None
     if ec.get("brand"):
-        overlay = post.endcard_overlay(W, H, ec["brand"], ec.get("tagline", ""), p.edit_dir / "endcard.png")
+        overlay = post.endcard_overlay(W, H, ec["brand"], ec.get("tagline", ""), p.edit_dir / "endcard.png",
+                                       layout=ec.get("layout", "right"))
     ov_start = starts[-1] + float(ec.get("delay", 0.6))
     master = p.render_dir / f"{p.slug}_{W}x{H}_{fps}p_{meta['codec']}.mp4"
     post.finish(picture, mix, overlay, ov_start, master, meta["codec"], meta["sound"]["lufs"],
