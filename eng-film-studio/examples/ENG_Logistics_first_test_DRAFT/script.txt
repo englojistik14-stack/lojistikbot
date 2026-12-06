@@ -1,0 +1,27 @@
+ENG Logistics - When time matters, every kilometre counts.  (45s, en)
+
+[000.0s] SCENE 1 (hook, 3.86s)
+  VO: Somewhere in Europe, a production line is waiting.
+[003.9s] SCENE 2 (origin, 4.34s)
+  VO: The parts it needs are still in Türkiye.
+[008.2s] SCENE 3 (loading, 4.82s)
+  VO: Loaded at first light. Secured. Sealed.
+[013.0s] SCENE 4 (departure, 3.86s)
+  VO: And straight onto the road.
+[016.9s] SCENE 5 (motorway, 5.31s)
+  VO: Express road transport, planned around your deadline.
+[022.2s] SCENE 6 (night, 5.31s)
+  VO: Through the night. Through the rain. Across Europe.
+[027.5s] SCENE 7 (arrival, 4.82s)
+  VO: Delivered to the dock, ready for the line.
+[032.3s] SCENE 8 (relief, 4.34s)
+  VO: And the line keeps moving.
+[036.7s] SCENE 9 (tagline, 4.34s)
+  VO: Because when time matters, every kilometre counts.
+[041.0s] END CARD (4.0s)
+  ENG LOGISTICS
+  Express Transport Between Türkiye and Europe
+  www.englogistics.com.tr
+
+LÜTFEN ONAYLAYIN - hizmet ifadeleri (doğrulanmadıysa değiştirin):
+  - Express road transport, planned around your deadline.

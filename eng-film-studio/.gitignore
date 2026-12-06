@@ -1,0 +1,12 @@
+projects/
+models/
+cache/
+settings.json
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+library/music/*
+library/footage/*
+library/sfx/*
+!library/**/README.md

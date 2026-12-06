@@ -1,0 +1,10 @@
+{
+  "name": "example",
+  "url": "https://example.com/generate",
+  "tos_url": "https://example.com/terms",
+  "automation_permitted_verified": false,
+  "commercial_use": "unknown",
+  "watermark": "unknown",
+  "selectors": {"prompt": "textarea", "submit": "button:has-text('Generate')", "result_video": "video", "upload": "input[type=file]"},
+  "timeout_s": 600
+}

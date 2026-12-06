@@ -1,0 +1,293 @@
+{
+  "status": "DRAFT",
+  "scene_qc": {
+    "agent": "QUALITY CONTROL AGENT (scenes)",
+    "threshold": 80,
+    "scenes": [
+      {
+        "n": 1,
+        "id": "hook",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 2,
+        "id": "origin",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 3,
+        "id": "loading",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 4,
+        "id": "departure",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 5,
+        "id": "motorway",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 6,
+        "id": "night",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 7,
+        "id": "arrival",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 8,
+        "id": "relief",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      },
+      {
+        "n": 9,
+        "id": "tagline",
+        "provider": "placeholder",
+        "source_type": "placeholder",
+        "score": 0,
+        "pass": false,
+        "breakdown": {
+          "photorealism": 0,
+          "motion_physics": 0,
+          "consistency": 0,
+          "camera_composition": 0,
+          "message_fit": 0,
+          "technical": 0,
+          "brand_accuracy": 0
+        },
+        "notes": [
+          "Yer tutucu taslak kart - gerçek görüntü yok"
+        ],
+        "unverified": []
+      }
+    ],
+    "average": 0.0,
+    "placeholders": 9,
+    "disclaimer": "Otomatik kalite puanlaması kesin değildir; 'unverified' maddeler insan kontrolü gerektirir."
+  },
+  "files": {
+    "16x9": {
+      "file": "final_linkedin_16x9.mp4",
+      "info": {
+        "duration": 45.0,
+        "size_bytes": 11948277,
+        "has_audio": true,
+        "width": 1920,
+        "height": 1080,
+        "vcodec": "h264",
+        "fps": 25.0,
+        "pix_fmt": "yuv420p",
+        "acodec": "aac",
+        "sample_rate": "48000"
+      },
+      "integrated_lufs": -15.4,
+      "checks": {
+        "h264": true,
+        "aac": true,
+        "fps_25_or_30": true,
+        "duration_30_60": true,
+        "duration_matches_plan": true,
+        "size_ok": true,
+        "short_side_1080": true
+      },
+      "pass": true
+    },
+    "4x5": {
+      "file": "final_linkedin_4x5.mp4",
+      "info": {
+        "duration": 45.0,
+        "size_bytes": 6912806,
+        "has_audio": true,
+        "width": 1080,
+        "height": 1350,
+        "vcodec": "h264",
+        "fps": 25.0,
+        "pix_fmt": "yuv420p",
+        "acodec": "aac",
+        "sample_rate": "48000"
+      },
+      "integrated_lufs": -15.4,
+      "checks": {
+        "h264": true,
+        "aac": true,
+        "fps_25_or_30": true,
+        "duration_30_60": true,
+        "duration_matches_plan": true,
+        "size_ok": true,
+        "short_side_1080": true
+      },
+      "pass": true
+    },
+    "9x16": {
+      "file": "final_vertical_9x16.mp4",
+      "info": {
+        "duration": 45.0,
+        "size_bytes": 6937476,
+        "has_audio": true,
+        "width": 1080,
+        "height": 1920,
+        "vcodec": "h264",
+        "fps": 25.0,
+        "pix_fmt": "yuv420p",
+        "acodec": "aac",
+        "sample_rate": "48000"
+      },
+      "integrated_lufs": -15.4,
+      "checks": {
+        "h264": true,
+        "aac": true,
+        "fps_25_or_30": true,
+        "duration_30_60": true,
+        "duration_matches_plan": true,
+        "size_ok": true,
+        "short_side_1080": true
+      },
+      "pass": true
+    }
+  },
+  "scenes_below_threshold": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "upscale_note": []
+}

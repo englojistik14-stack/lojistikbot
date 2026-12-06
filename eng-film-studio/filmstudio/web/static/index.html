@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENG AI Film Studio</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/static/icon.png" alt=""><div><b>ENG AI FILM STUDIO</b><span>Otonom reklam filmi prodüksiyonu · yerel · 0 EUR</span></div></div>
+  <nav>
+    <button class="ghost" data-tab="new">Yeni film</button>
+    <button class="ghost" data-tab="projects">Projeler</button>
+    <button class="ghost" data-tab="settings">Ayarlar &amp; sağlayıcılar</button>
+  </nav>
+</header>
+
+<main>
+  <!-- NEW FILM -->
+  <section id="tab-new" class="tab">
+    <form id="brief" class="card">
+      <h2>Reklam filmi brief'i</h2>
+      <div class="grid">
+        <label>Sektör<input name="niche" value="International express road transport" required></label>
+        <label>Marka adı<input name="brand" value="ENG Logistics" required></label>
+        <label class="wide">Reklam konusu<input name="topic" value="Express road transport between Türkiye and Europe"></label>
+        <label class="wide">Hedef müşteri<input name="audience" value="Manufacturers, importers, exporters and logistics managers in Europe"></label>
+        <label>Video dili
+          <select name="language"><option value="en" selected>İngilizce</option><option value="tr">Türkçe</option>
+            <option value="de">Almanca</option><option value="fr">Fransızca</option><option value="ru">Rusça</option></select></label>
+        <label>Süre (sn)<input name="duration" type="number" min="30" max="60" value="45"></label>
+        <label>Stil
+          <select name="style"><option value="cinematic" selected>Fotogerçekçi sinematik</option>
+            <option value="corporate">Kurumsal premium</option><option value="documentary">Belgesel</option></select></label>
+        <label>Yayın platformu
+          <select name="platform"><option value="linkedin" selected>LinkedIn</option><option value="instagram">Instagram Reels</option>
+            <option value="youtube">YouTube Shorts</option><option value="tiktok">TikTok</option></select></label>
+        <label>Web sitesi<input name="website" value="www.englogistics.com.tr"></label>
+        <label>Slogan<input name="tagline" value="When time matters, every kilometre counts."></label>
+        <label class="wide">Kapanış satırları (her satır ayrı)<textarea name="closing" rows="2">ENG LOGISTICS
+Express Transport Between Türkiye and Europe</textarea></label>
+        <label>Seslendirme
+          <select name="voice"><option value="male">Erkek</option><option value="female">Kadın</option></select></label>
+        <label>FPS<select name="fps"><option>25</option><option>30</option></select></label>
+        <label>Logo (PNG, şeffaf)<input type="file" name="logo" accept=".png,.jpg,.jpeg,.webp"></label>
+        <label>Kendi seslendirmeniz (ops.)<input type="file" name="voiceover" accept=".wav"></label>
+        <label class="wide">Referans görseller (ops.)<input type="file" name="refs" multiple accept="image/*"></label>
+        <label class="check wide"><input type="checkbox" name="zero" checked disabled> Ücretsiz üretim modu (ZERO COST · 0 EUR · otomatik yayın kapalı)</label>
+      </div>
+      <button type="submit" class="primary big">REKLAM FİLMİ ÜRET</button>
+      <p class="hint">Çözünürlük 1080p · Çıktılar: 16:9, 4:5, 9:16 MP4 + kapak, altyazı, storyboard, LinkedIn metni, raporlar.</p>
+    </form>
+    <div id="providers-mini" class="card"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="tab-projects" class="tab hidden">
+    <div class="split">
+      <div class="card list"><h2>Projeler</h2><ul id="plist"></ul></div>
+      <div class="card" id="pdetail"><p class="muted">Bir proje seçin.</p></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab hidden">
+    <div class="split">
+      <form id="settings" class="card">
+        <h2>Ayarlar</h2>
+        <label>Pexels API anahtarı (ücretsiz)<input name="pexels_api_key" placeholder="pexels.com/api"></label>
+        <label>Pixabay API anahtarı (ücretsiz)<input name="pixabay_api_key" placeholder="pixabay.com/api/docs"></label>
+        <label>ComfyUI adresi<input name="comfyui_url"></label>
+        <label>Ollama adresi<input name="ollama_url"></label>
+        <label>Ollama metin modeli<input name="ollama_model"></label>
+        <label>Ollama görsel QC modeli<input name="ollama_vision_model"></label>
+        <label>QC eşiği (0-100)<input name="qc_threshold" type="number" min="0" max="100"></label>
+        <label>Sahne başına maks. yeniden deneme<input name="max_retries_per_scene" type="number" min="0" max="5"></label>
+        <label class="check"><input type="checkbox" name="allow_wikimedia"> Wikimedia Commons (CC0/PD/CC BY)</label>
+        <label class="check"><input type="checkbox" name="commercial_use"> Ticari kullanım (NC lisanslı içerikleri engelle)</label>
+        <button class="primary" type="submit">Kaydet</button>
+        <p class="hint">Anahtarlar yalnızca bu bilgisayarda settings.json içinde saklanır.</p>
+      </form>
+      <div class="card"><h2>Sağlayıcı durumu</h2><div id="providers"></div><h2>Donanım</h2><pre id="hw">…</pre></div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+{
+  "project_id": "ENGLOGIS-20261206-103745-d6a2",
+  "generated": "2026-12-06T10:40:25+00:00",
+  "status": "DRAFT",
+  "brief": {
+    "niche": "logistics",
+    "topic": "Express road transport between Türkiye and Europe",
+    "brand": "ENG Logistics",
+    "audience": "Manufacturers, importers, exporters and logistics managers in Europe",
+    "language": "en",
+    "duration": 45,
+    "style": "cinematic",
+    "platform": "linkedin",
+    "website": "www.englogistics.com.tr",
+    "tagline": "When time matters, every kilometre counts.",
+    "closing_lines": [
+      "ENG LOGISTICS",
+      "Express Transport Between Türkiye and Europe"
+    ],
+    "voice": "male",
+    "budget_eur": 0.0,
+    "resolution": "1080p",
+    "fps": 25,
+    "logo_path": "",
+    "reference_images": [],
+    "auto_publish": false
+  },
+  "duration_s": 45.0,
+  "source_mix": {
+    "placeholder": 9
+  },
+  "voice": {
+    "path": "/home/user/lojistikbot/eng-film-studio/projects/ENGLOGIS-20261206-103745-d6a2/audio/vo_01.wav",
+    "engine": "piper",
+    "voice": "en_US-norman-medium",
+    "license": "Public domain",
+    "warnings": []
+  },
+  "music": {
+    "path": "/home/user/lojistikbot/eng-film-studio/projects/ENGLOGIS-20261206-103745-d6a2/audio/music.wav",
+    "license": "original procedurally generated score (ENG Film Studio) - no third-party rights"
+  },
+  "claims_to_verify": [
+    "Express road transport, planned around your deadline."
+  ],
+  "warnings": [
+    "Logo dosyası yüklenmedi - kapanışta geçici, sade metin yerleşimi kullanılacak.",
+    "Sahne 1: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 2: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 3: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 4: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 5: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 6: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 7: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 8: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı",
+    "Sahne 9: hiçbir görüntü kaynağı yok - TASLAK kart kullanıldı"
+  ],
+  "providers": {
+    "user_library": {
+      "available": false,
+      "reason": "library/footage boş"
+    },
+    "comfyui_video": {
+      "available": false,
+      "reason": "ComfyUI çalışmıyor (127.0.0.1:8188)"
+    },
+    "pexels": {
+      "available": false,
+      "reason": "Pexels API anahtarı yok (ücretsiz: pexels.com/api)"
+    },
+    "pixabay": {
+      "available": false,
+      "reason": "Pixabay API anahtarı yok (ücretsiz: pixabay.com/api/docs)"
+    },
+    "wikimedia": {
+      "available": true,
+      "reason": "ok"
+    },
+    "comfyui_image": {
+      "available": false,
+      "reason": "ComfyUI çalışmıyor"
+    },
+    "placeholder": {
+      "available": true,
+      "reason": "ok"
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "id": "hook",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+factory+production+line&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Caused by "
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_01_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "id": "origin",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+istanbul+bosphorus+bridge+dawn&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Cau"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_02_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "id": "loading",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+forklift+loading+pallet+truck&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Caus"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_03_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "id": "departure",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+van+driving+sunrise+road&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Caused by"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_04_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "id": "motorway",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+truck+highway+aerial&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Caused by Pro"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_05_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "id": "night",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+truck+night+rain+highway&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Caused by"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_06_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "id": "arrival",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+truck+unloading+loading+dock&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Cause"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_07_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "id": "relief",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+factory+production+line+running&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Ca"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_08_draft.mp4",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "id": "tagline",
+      "provider": "placeholder",
+      "source_type": "placeholder",
+      "qc": 0,
+      "native": "1920x1080",
+      "attempts": [
+        {
+          "provider": "wikimedia",
+          "error": "ProxyError: HTTPSConnectionPool(host='commons.wikimedia.org', port=443): Max retries exceeded with url: /w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Avideo+highway+sunset+aerial&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata (Caused by Pr"
+        },
+        {
+          "provider": "placeholder",
+          "asset": "scene_09_draft.mp4",
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    "asset_licenses.json",
+    "cost_report.json",
+    "final_linkedin_16x9.mp4",
+    "final_linkedin_4x5.mp4",
+    "final_vertical_9x16.mp4",
+    "hashtags.txt",
+    "linkedin_post.txt",
+    "quality_report.json",
+    "script.txt",
+    "storyboard.pdf",
+    "subtitles.srt",
+    "thumbnail.jpg",
+    "voiceover.wav"
+  ],
+  "honesty": {
+    "draft": true,
+    "explanation": "Bu film TASLAK: bazı sahnelerde görüntü kaynağı yoktu ve açıkça etiketlenmiş yer tutucu kartlar kullanıldı. Yayınlamayın."
+  }
+}
